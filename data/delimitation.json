@@ -1,0 +1,50 @@
+{
+ "as_of": "2026-11-28",
+ "assembly": {
+  "current_seats": 119,
+  "basis": "2008 delimitation (2001 census) of the undivided state; total frozen by Article 170(3)",
+  "statutory_target": 153,
+  "statute": "Section 26, Andhra Pradesh Reorganisation Act, 2014 (subject to Article 170)",
+  "status": "Not possible before the first census after 2026 is published (Supreme Court, Jul 25, 2025)",
+  "source_id": "bb_sc_delim"
+ },
+ "lok_sabha": {
+  "current_seats": 17,
+  "basis": "State allocation frozen on the 1971 census; boundaries from the 2008 delimitation",
+  "proposed_seats": 26,
+  "proposal": "Uniform 50% increase in every state (government figures; not written into the April 2026 bill)",
+  "status": "April 2026 constitutional amendment failed (298–230). Fresh attempt scheduled for a special session from Nov 30, 2026",
+  "source_id": "etv_special"
+ },
+ "positions": [
+  {
+   "actor": "Government of Telangana / INC",
+   "position": "Opposes population-only allocation; proposed a hybrid model and wider consultation (Apr 2026); wants Assembly seats raised to 153",
+   "evidence_class": "Political-party claim",
+   "source_id": "wire_hybrid"
+  },
+  {
+   "actor": "Telangana Legislative Assembly",
+   "position": "Resolution (Mar 2025) against population-based Lok Sabha delimitation and for 153 Assembly seats",
+   "evidence_class": "Official record",
+   "source_id": "dh_tg_res"
+  },
+  {
+   "actor": "BRS",
+   "position": "Working president K.T. Rama Rao attended the Chennai JAC opposing population-only delimitation (Mar 2025)",
+   "evidence_class": "Independently verified finding",
+   "source_id": "dh_jac"
+  },
+  {
+   "actor": "Union government / BJP",
+   "position": "Says every state gains seats under a uniform 50% increase; delimitation commission headed by a Supreme Court judge with state panels",
+   "evidence_class": "Political-party claim",
+   "source_id": "etv_special"
+  }
+ ],
+ "limits": [
+  "No boundaries exist for a 153-seat Assembly; any mapping of current results onto new seats would be speculative and is not attempted here.",
+  "State-wise Lok Sabha numbers are government statements, not text in the April 2026 bill.",
+  "Reserved-seat counts after delimitation depend on census SC/ST populations not yet published."
+ ]
+}

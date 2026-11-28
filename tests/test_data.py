@@ -1,0 +1,41 @@
+"""Dataset integrity tests. Run: python3 -I tests/test_data.py"""
+import csv, json, os, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+D = lambda n: list(csv.DictReader(open(os.path.join(ROOT, 'data', n))))
+fails = []
+def check(name, cond):
+    print(('PASS ' if cond else 'FAIL ') + name)
+    if not cond: fails.append(name)
+
+c = D('constituencies.csv')
+check('119 constituencies numbered 1..119', sorted(int(r['ac']) for r in c) == list(range(1, 120)))
+check('17 parliamentary constituencies of 7 segments each', all(sum(1 for r in c if r['pc_no'] == str(p)) == 7 for p in range(1, 18)))
+check('reservation: 88 GEN, 19 SC, 12 ST', [sum(r['reservation'] == k for r in c) for k in ('GEN', 'SC', 'ST')] == [88, 19, 12])
+res = D('results_assembly.csv')
+for y in ('2014', '2018', '2023'):
+    rows = [r for r in res if r['year'] == y]
+    check(f'{y}: one result per constituency', len(rows) == 119 and len({r['ac'] for r in rows}) == 119)
+    check(f'{y}: margins non-negative', all(int(r['margin_votes']) >= 0 for r in rows))
+    check(f'{y}: turnout between 30 and 100', all(30 < float(r['turnout']) < 100 for r in rows))
+cand = D('candidates.csv')
+for y in ('2014', '2018', '2023'):
+    for ac in ('1', '96', '119'):
+        tv = sum(int(r['votes']) for r in cand if r['year'] == y and r['ac'] == ac)
+        rr = next(r for r in res if r['year'] == y and r['ac'] == ac)
+        check(f'{y} AC {ac}: candidate votes sum to total', tv == int(rr['total_votes']))
+p = D('polling_2023.csv')
+check('Form 8: electors match results file for every seat', all(int(a['electors_total']) == int(b['electors']) for a, b in zip(sorted(p, key=lambda r: int(r['ac'])), sorted([r for r in res if r['year'] == '2023'], key=lambda r: int(r['ac'])))))
+check('Form 8: margins match results file', all(int(a['margin']) == int(b['margin_votes']) for a, b in zip(sorted(p, key=lambda r: int(r['ac'])), sorted([r for r in res if r['year'] == '2023'], key=lambda r: int(r['ac'])))))
+src = {r['id'] for r in D('sources.csv')}
+for f in ('governance_commitments.csv', 'timeline.csv', 'socioeconomic_indicators.csv', 'by_elections.csv'):
+    check(f'{f}: every row cites a registered source', all(r['source_id'] in src for r in D(f)))
+STATUS = {'Implemented', 'Partially implemented', 'Announced', 'Not implemented', 'Insufficient evidence'}
+check('governance: standard status labels only', all(r['status'] in STATUS for r in D('governance_commitments.csv')))
+EV = {'Official record', 'Independently verified finding', 'Government-reported claim', 'Political-party claim', 'Survey estimate', 'Statistical simulation', 'Unverified information', 'Insufficient verified data'}
+check('evidence classes are from the standard list', all(r['evidence_class'] in EV for f in ('governance_commitments.csv', 'timeline.csv', 'socioeconomic_indicators.csv') for r in D(f)))
+comp = D('assembly_composition.csv')
+check('recorded Assembly composition sums to 119', sum(int(r['recorded_now']) for r in comp) == 119)
+geo = json.load(open(os.path.join(ROOT, 'data', 'geo', 'telangana_ac.geojson')))
+check('boundaries: 119 features keyed 1..119', sorted(f['properties']['ac'] for f in geo['features']) == list(range(1, 120)))
+print(f"\n{len(fails)} failure(s)")
+sys.exit(1 if fails else 0)

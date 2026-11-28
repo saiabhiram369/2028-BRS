@@ -1,0 +1,35 @@
+election,year,kind,party,contested,seats,votes,share,source
+2014 Assembly,2014,Assembly,INC,113,21,4865989,25.02,Computed from candidate-level results
+2014 Assembly,2014,Assembly,BRS,119,63,6620326,34.04,Computed from candidate-level results
+2014 Assembly,2014,Assembly,BJP,45,5,1368078,7.03,Computed from candidate-level results
+2014 Assembly,2014,Assembly,AIMIM,20,7,726702,3.74,Computed from candidate-level results
+2014 Assembly,2014,Assembly,TDP,72,15,2829442,14.55,Computed from candidate-level results
+2014 Assembly,2014,Assembly,IND,117,1,971732,5.0,Computed from candidate-level results
+2014 Assembly,2014,Assembly,NOTA,,0,152174,0.78,Computed from candidate-level results
+2014 Assembly,2014,Assembly,Others,,7,1913836,9.84,Computed from candidate-level results
+2018 Assembly,2018,Assembly,INC,99,19,5883111,28.43,Computed from candidate-level results
+2018 Assembly,2018,Assembly,BRS,119,88,9700749,46.87,Computed from candidate-level results
+2018 Assembly,2018,Assembly,BJP,118,1,1450456,7.01,Computed from candidate-level results
+2018 Assembly,2018,Assembly,AIMIM,8,7,561089,2.71,Computed from candidate-level results
+2018 Assembly,2018,Assembly,TDP,13,2,725845,3.51,Computed from candidate-level results
+2018 Assembly,2018,Assembly,IND,119,1,673694,3.26,Computed from candidate-level results
+2018 Assembly,2018,Assembly,NOTA,,0,224709,1.09,Computed from candidate-level results
+2018 Assembly,2018,Assembly,Others,,1,1475805,7.13,Computed from candidate-level results
+2023 Assembly,2023,Assembly,INC,118,64,9235833,39.4,Computed from candidate-level results
+2023 Assembly,2023,Assembly,BRS,119,39,8753956,37.35,Computed from candidate-level results
+2023 Assembly,2023,Assembly,BJP,111,8,3257528,13.9,Computed from candidate-level results
+2023 Assembly,2023,Assembly,AIMIM,9,7,519379,2.22,Computed from candidate-level results
+2023 Assembly,2023,Assembly,TDP,0,0,0,0.0,Computed from candidate-level results
+2023 Assembly,2023,Assembly,IND,118,0,513873,2.19,Computed from candidate-level results
+2023 Assembly,2023,Assembly,NOTA,,0,171953,0.73,Computed from candidate-level results
+2023 Assembly,2023,Assembly,Others,,1,987423,4.21,Computed from candidate-level results
+2019 Lok Sabha,2019,Lok Sabha,BRS,,9,,41.71,ECI results as compiled by secondary sources
+2019 Lok Sabha,2019,Lok Sabha,INC,,3,,29.79,ECI results as compiled by secondary sources
+2019 Lok Sabha,2019,Lok Sabha,BJP,,4,,19.65,ECI results as compiled by secondary sources
+2019 Lok Sabha,2019,Lok Sabha,AIMIM,,1,,2.78,ECI results as compiled by secondary sources
+2019 Lok Sabha,2019,Lok Sabha,Others,,0,,6.07,ECI results as compiled by secondary sources
+2024 Lok Sabha,2024,Lok Sabha,BRS,,0,,16.68,ECI results as compiled by secondary sources
+2024 Lok Sabha,2024,Lok Sabha,INC,,8,,40.1,ECI results as compiled by secondary sources
+2024 Lok Sabha,2024,Lok Sabha,BJP,,8,,35.19,ECI results as compiled by secondary sources
+2024 Lok Sabha,2024,Lok Sabha,AIMIM,,1,,3.02,ECI results as compiled by secondary sources
+2024 Lok Sabha,2024,Lok Sabha,Others,,0,,5.01,ECI results as compiled by secondary sources

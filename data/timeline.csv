@@ -1,0 +1,45 @@
+id,date,headline,detail,institution,evidence_class,source_id,category
+1,2014-05-16,First Telangana Assembly results,"TRS 63, INC 21, TDP 15, AIMIM 7, BJP 5 (contested as part of united Andhra Pradesh poll)",Election Commission of India,Official record,tcpd,Election
+2,2014-06-02,Telangana becomes India's 29th state,K. Chandrashekar Rao sworn in as first Chief Minister after TRS wins 63 of 119 seats,Government of India,Official record,tcpd,Government
+3,2018-12-11,Second Assembly results after early dissolution,"TRS 88, INC 19, AIMIM 7, TDP 2, BJP 1",Election Commission of India,Official record,tcpd,Election
+4,2019-05-23,Lok Sabha 2019 results,"TRS 9, BJP 4, INC 3, AIMIM 1 of 17 seats",Election Commission of India,Official record,wikils24,Election
+5,2023-10-21,Medigadda barrage piers sink,Damage at the Kaleshwaram project's Medigadda barrage; NDSA later faults design and construction,National Dam Safety Authority,Independently verified finding,ians_ndsa,Governance
+6,2023-12-03,"Assembly results: INC 64, BRS 39","BJP 8, AIMIM 7, CPI 1",Election Commission of India,Official record,eci23,Election
+7,2023-12-07,A. Revanth Reddy sworn in as Chief Minister,First Congress government in Telangana,Government of Telangana,Official record,eci23,Government
+8,2024-02-15,CAG report on Kaleshwaram tabled,Benefit-cost ratio 0.52; cost projected above Rs 1.47 lakh crore,Comptroller and Auditor General,Independently verified finding,tnm_cag_klis,Audit
+9,2024-03-14,Kaleshwaram inquiry commission constituted,Justice P.C. Ghose commission appointed,Government of Telangana,Official record,dh_hc_ghose,Governance
+10,2024-03-15,ED arrests K. Kavitha in Delhi excise case,Arrest two months before the Lok Sabha poll,Enforcement Directorate,Independently verified finding,wikils24,Legal
+11,2024-05-13,Lok Sabha poll and Secunderabad Cantonment by-election,"INC's Sri Ganesh wins Cantonment (53,651); BJP 40,445; BRS 34,462",Election Commission of India,Independently verified finding,tnm_cantt,Election
+12,2024-06-04,"Lok Sabha 2024 results: INC 8, BJP 8, BRS 0",AIMIM retains Hyderabad,Election Commission of India,Official record,wikils24,Election
+13,2024-07-18,Crop loan waiver payments begin,"Paid in phases through August 2024; Rs 20,616 crore reported",Government of Telangana,Government-reported claim,nm_fd,Policy
+14,2024-12-19,ACB registers Formula E case against KTR,"Charge sheet filed Mar 24, 2026",Anti-Corruption Bureau,Independently verified finding,na_formula,Legal
+15,2025-01-26,"Rythu Bharosa begins at Rs 12,000 per acre","Below the Rs 15,000 promised",Government of Telangana,Independently verified finding,sf_rb12k,Policy
+16,2025-02-02,Caste survey results released,BCs 56.33% of population including BC Muslims,Government of Telangana,Official record,tnm_caste,Policy
+17,2025-02-22,SLBC tunnel collapse,Eight workers trapped; search continued for months,Government of Telangana,Independently verified finding,sf_slbc,Governance
+18,2025-03-22,Joint Action Committee on fair delimitation meets in Chennai,Telangana CM and BRS working president attend; JAC seeks a 25-year extension of the freeze on Lok Sabha seats,Inter-state forum,Independently verified finding,dh_jac,Delimitation
+19,2025-03-27,Telangana Assembly resolution on delimitation,Opposes population-only Lok Sabha delimitation; urges Assembly seats be raised from 119 to 153 under the AP Reorganisation Act,Telangana Legislative Assembly,Independently verified finding,dh_tg_res,Delimitation
+20,2025-04-03,Supreme Court halts Kancha Gachibowli clearing,400-acre site near University of Hyderabad,Supreme Court of India,Official record,air_kancha,Court
+21,2025-06-30,T. Raja Singh quits BJP,Goshamahal MLA becomes unattached,Telangana Legislative Assembly,Independently verified finding,sf_raja,Legislature
+22,2025-07-25,Supreme Court rejects plea for Assembly delimitation in AP and Telangana,Section 26 of the AP Reorganisation Act is subject to Article 170(3): no readjustment before the first census after 2026,Supreme Court of India,Official record,bb_sc_delim,Delimitation
+23,2025-07-31,Ghose Commission submits Kaleshwaram report,Holds former CM responsible for serious lapses,Commission of Inquiry,Official record,dh_hc_ghose,Governance
+24,2025-09-02,K. Kavitha suspended from BRS,"Later launches Telangana Rashtra Sena (Apr 25, 2026)",Bharat Rashtra Samithi,Independently verified finding,sf_kavitha,Party
+25,2025-10-16,Supreme Court declines to lift stay on 42% BC quota,Local polls allowed under the 50% cap,Supreme Court of India,Official record,dc_bcquota,Court
+26,2025-11-14,Congress wins Jubilee Hills by-election,"V. Naveen Yadav 98,988; BRS 74,259; BJP 17,061 (deposit lost)",Election Commission of India,Independently verified finding,week_jh,Election
+27,2025-12-17,Gram panchayat elections conclude,"Non-party contests; press tallies: INC-backed ~53%, BRS-backed ~27% of sarpanch posts",Telangana State Election Commission,Unverified information,sf_gp,Election
+28,2026-01-29,SIT notice to KCR in phone-tapping case,Investigation by Special Investigation Team,Telangana Police SIT,Independently verified finding,etv_sit,Legal
+29,2026-02-05,High Court restores TGPSC Group-I results,563 posts finalised,High Court of Telangana,Official record,sf_group1,Court
+30,2026-02-13,Urban local body results,"INC 39.1% (1,537 wards), BRS 28.8% (781), BJP 15.7% (336); GHMC split into three corporations",Telangana State Election Commission,Official record,wikilocal,Election
+31,2026-03-11,Speaker dismisses last defection petitions,10 BRS-elected MLAs aligned with INC remain BRS members on the Assembly's books,"Speaker, Telangana Legislative Assembly",Official record,sf_speaker,Legislature
+32,2026-03-30,CAG audit and 2024–25 Finance Accounts tabled,"Revenue deficit Rs 9,420 crore; 11 of 18 audited enterprises loss-making",Comptroller and Auditor General,Independently verified finding,sf_cag26,Audit
+33,2026-04-16,Delimitation bills introduced in Lok Sabha,Constitution (131st Amendment) Bill would raise the Lok Sabha cap from 550 to 850 and allow delimitation on the 2011 census,Parliament of India,Official record,prs_delim,Delimitation
+34,2026-04-17,Constitution (131st Amendment) Bill fails in Lok Sabha,"298 votes for, 230 against, short of the special majority; Delimitation Bill becomes infructuous",Parliament of India,Official record,prs_delim,Delimitation
+35,2026-04-20,T. Jeevan Reddy joins BRS,Former Congress minister made general secretary,Bharat Rashtra Samithi,Independently verified finding,siasat_jr,Party
+36,2026-04-22,High Court rules Ghose Commission findings inoperative against KCR and Harish Rao,Procedural ruling (no hearing under Section 8B); does not clear design or finances,High Court of Telangana,Official record,dh_hc_ghose,Court
+37,2026-06-02,Formation Day report card,"Government reports Rs 20,616 crore loan waiver and 67,763 posts filled",Government of Telangana,Government-reported claim,nm_fd,Policy
+38,2026-08-17,SIR draft electoral roll published,73.39 lakh electors removed under ASDD category; 92.87 lakh flagged for notices,"Chief Electoral Officer, Telangana",Official record,sf_sir_draft,Electoral roll
+39,2026-08-31,"1,000-day report card","Government claims 70,000–72,000 posts filled and Rs 36,000 crore under Rythu Bharosa",Government of Telangana,Government-reported claim,nm_1000,Policy
+40,2026-09-03,Minister Konda Surekha dropped from cabinet,TPCC disciplinary notice,Government of Telangana,Independently verified finding,print_surekha,Government
+41,2026-10-30,ECI moves SIR final roll to November 30,Claims and objections extended to November 26,Election Commission of India,Official record,sf_sir_ext,Electoral roll
+42,2026-11-15,"SIR hearings: 91.72 lakh noticed electors cleared, 54,863 found ineligible",CEO data ahead of final publication,"Chief Electoral Officer, Telangana",Official record,tt_sir_inel,Electoral roll
+43,2026-11-30,Parliament special session on delimitation scheduled,"Lok Sabha Nov 30–Dec 1, Rajya Sabha Dec 2–3; government figures show Telangana rising from 17 to 26 Lok Sabha seats under a uniform 50% increase",Parliament of India,Unverified information,etv_special,Scheduled
+44,2026-11-30,SIR final electoral roll due,Scheduled; not yet published at research cutoff,Election Commission of India,Official record,sf_sir_ext,Scheduled

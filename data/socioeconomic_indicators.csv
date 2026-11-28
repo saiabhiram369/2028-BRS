@@ -1,0 +1,40 @@
+theme,indicator,value,unit,period,geography,resolution,evidence_class,source_id,note
+Economy,GSDP at current prices,17.82,Rs lakh crore,2025–26 (provisional advance),Telangana,State,Government-reported claim,ob_debt,Growth 10.7% vs 8.0% nationally
+Economy,GSDP at current prices,16.12,Rs lakh crore,2024–25,Telangana,State,Government-reported claim,dc_seo26,
+Economy,Per capita income,418931,Rs,2025–26 (PAE),Telangana,State,Government-reported claim,tnm_budget26,"National: Rs 2,19,575"
+Economy,Per capita income,219575,Rs,2025–26,India,National,Government-reported claim,tnm_budget26,
+Economy,Per capita income,380031,Rs,2024–25,Telangana,State,Government-reported claim,siasat_seo26,
+Economy,Per capita income,347229,Rs,2023–24,Telangana,State,Government-reported claim,siasat_seo26,
+Economy,Rank in per capita income among major states,2,rank,2025–26 (MoSPI AE),Telangana,State,Government-reported claim,tt_karnataka,Karnataka Rs 4.33 lakh vs Telangana Rs 4.18 lakh
+Public finance,Total debt incl. entities and guarantees,8.0,Rs lakh crore,Dec 2025,Telangana,State,Government-reported claim,ob_debt,
+Public finance,Outstanding liabilities,28.7,% of GSDP,2026–27 BE,Telangana,State,Independently verified finding,prs,
+Public finance,Guarantees to state enterprises,241743,Rs crore,"Feb 28, 2026",Telangana,State,Independently verified finding,prs,~14% of GSDP
+Public finance,Fiscal deficit,3.0,% of GSDP,2026–27 BE,Telangana,State,Independently verified finding,prs,2025–26 RE overshot to 3.2%
+Public finance,Cost of six guarantees,50713,Rs crore,2026–27 BE,Telangana,State,Independently verified finding,prs,~21% of revenue receipts
+Public finance,"Revenue receipts vs budget, average shortfall",-21,%,2015–16 to 2023–24,Telangana,State,Independently verified finding,prs,
+Public finance,Subsidies and transfers,5.2,% of GSDP,2024–25,Telangana,State,Independently verified finding,prs,Up from 3% in 2017–18
+Health,Institutional deliveries,97,%,CAG audit period,Telangana,State,Independently verified finding,dc_csection,India 88%
+Health,Caesarean deliveries,60.7,% of deliveries,NFHS-5 (2019–21),Telangana,State,Independently verified finding,dc_csection,India 21.5%
+Health,Shortage of Community Health Centres,69,%,CAG audit to Mar 2022,Telangana,State,Independently verified finding,sf_cag26,
+Education,Per capita budgetary spending on education vs all-India,-38,%,Recent years (author analysis),Telangana,State,Independently verified finding,tif_reddy,Academic commentary
+Regional economy,District per capita income,1129735,Rs,SEO 2026 district estimates,Rangareddy,Present-day district (33),Government-reported claim,siasat_seo26,Top 10 published in press; remaining 23 districts: insufficient verified data
+Regional economy,Gross District Domestic Product,341080,Rs crore,2024–25 (FRE),Rangareddy,Present-day district (33),Government-reported claim,siasat_seo26,
+Regional economy,District per capita income,476679,Rs,SEO 2026 district estimates,Hyderabad,Present-day district (33),Government-reported claim,siasat_seo26,Top 10 published in press; remaining 23 districts: insufficient verified data
+Regional economy,Gross District Domestic Product,225860,Rs crore,2024–25 (FRE),Hyderabad,Present-day district (33),Government-reported claim,siasat_seo26,
+Regional economy,District per capita income,394587,Rs,SEO 2026 district estimates,Sangareddy,Present-day district (33),Government-reported claim,siasat_seo26,Top 10 published in press; remaining 23 districts: insufficient verified data
+Regional economy,Gross District Domestic Product,74194,Rs crore,2024–25 (FRE),Sangareddy,Present-day district (33),Government-reported claim,siasat_seo26,
+Regional economy,District per capita income,381506,Rs,SEO 2026 district estimates,Medchal-Malkajgiri,Present-day district (33),Government-reported claim,siasat_seo26,Top 10 published in press; remaining 23 districts: insufficient verified data
+Regional economy,Gross District Domestic Product,116133,Rs crore,2024–25 (FRE),Medchal-Malkajgiri,Present-day district (33),Government-reported claim,siasat_seo26,
+Regional economy,District per capita income,369420,Rs,SEO 2026 district estimates,Bhadradri Kothagudem,Present-day district (33),Government-reported claim,siasat_seo26,Top 10 published in press; remaining 23 districts: insufficient verified data
+Regional economy,Gross District Domestic Product,48354,Rs crore,2024–25 (FRE),Bhadradri Kothagudem,Present-day district (33),Government-reported claim,siasat_seo26,
+Regional economy,District per capita income,336898,Rs,SEO 2026 district estimates,Mahabubnagar,Present-day district (33),Government-reported claim,siasat_seo26,Top 10 published in press; remaining 23 districts: insufficient verified data
+Regional economy,District per capita income,335509,Rs,SEO 2026 district estimates,Mulugu,Present-day district (33),Government-reported claim,siasat_seo26,Top 10 published in press; remaining 23 districts: insufficient verified data
+Regional economy,District per capita income,335264,Rs,SEO 2026 district estimates,Yadadri Bhuvanagiri,Present-day district (33),Government-reported claim,siasat_seo26,Top 10 published in press; remaining 23 districts: insufficient verified data
+Regional economy,District per capita income,330216,Rs,SEO 2026 district estimates,Nalgonda,Present-day district (33),Government-reported claim,siasat_seo26,Top 10 published in press; remaining 23 districts: insufficient verified data
+Regional economy,Gross District Domestic Product,64219,Rs crore,2024–25 (FRE),Nalgonda,Present-day district (33),Government-reported claim,siasat_seo26,
+Regional economy,District per capita income,329209,Rs,SEO 2026 district estimates,Medak,Present-day district (33),Government-reported claim,siasat_seo26,Top 10 published in press; remaining 23 districts: insufficient verified data
+Regional economy,Gross District Domestic Product,49974,Rs crore,2024–25 (FRE),Nizamabad,Present-day district (33),Government-reported claim,siasat_seo26,
+Regional economy,Gross District Domestic Product,47184,Rs crore,2024–25 (FRE),Khammam,Present-day district (33),Government-reported claim,siasat_seo26,
+Regional economy,Gross District Domestic Product,38865,Rs crore,2024–25 (FRE),Suryapet,Present-day district (33),Government-reported claim,siasat_seo26,
+Regional economy,Gross District Domestic Product,37495,Rs crore,2024–25 (FRE),Siddipet,Present-day district (33),Government-reported claim,siasat_seo26,
+Regional economy,Lowest district per capita income (named),180241,Rs,2023–24,Vikarabad,Present-day district (33),Government-reported claim,siasat_seo26,"Rangareddy Rs 9,46,862 the same year"

@@ -1,0 +1,120 @@
+ac,name,reservation,district_old,region,pc_no,pc_name
+1,Sirpur,GEN,Adilabad,North,1,Adilabad (ST)
+2,Chennur,SC,Adilabad,North,2,Peddapalle (SC)
+3,Bellampalle,SC,Adilabad,North,2,Peddapalle (SC)
+4,Mancherial,GEN,Adilabad,North,2,Peddapalle (SC)
+5,Asifabad,ST,Adilabad,North,1,Adilabad (ST)
+6,Khanapur,ST,Adilabad,North,1,Adilabad (ST)
+7,Adilabad,GEN,Adilabad,North,1,Adilabad (ST)
+8,Boath,ST,Adilabad,North,1,Adilabad (ST)
+9,Nirmal,GEN,Adilabad,North,1,Adilabad (ST)
+10,Mudhole,GEN,Adilabad,North,1,Adilabad (ST)
+11,Armur,GEN,Nizamabad,North,4,Nizamabad
+12,Bodhan,GEN,Nizamabad,North,4,Nizamabad
+13,Jukkal,SC,Nizamabad,North,5,Zahirabad
+14,Banswada,GEN,Nizamabad,North,5,Zahirabad
+15,Yellareddy,GEN,Nizamabad,North,5,Zahirabad
+16,Kamareddy,GEN,Nizamabad,North,5,Zahirabad
+17,Nizamabad (Urban),GEN,Nizamabad,North,4,Nizamabad
+18,Nizamabad (Rural),GEN,Nizamabad,North,4,Nizamabad
+19,Balkonda,GEN,Nizamabad,North,4,Nizamabad
+20,Koratla,GEN,Karimnagar,North,4,Nizamabad
+21,Jagtial,GEN,Karimnagar,North,4,Nizamabad
+22,Dharmapuri,SC,Karimnagar,North,2,Peddapalle (SC)
+23,Ramagundam,GEN,Karimnagar,North,2,Peddapalle (SC)
+24,Manthani,GEN,Karimnagar,North,2,Peddapalle (SC)
+25,Peddapalle,GEN,Karimnagar,North,2,Peddapalle (SC)
+26,Karimnagar,GEN,Karimnagar,North,3,Karimnagar
+27,Choppadandi,SC,Karimnagar,North,3,Karimnagar
+28,Vemulawada,GEN,Karimnagar,North,3,Karimnagar
+29,Sircilla,GEN,Karimnagar,North,3,Karimnagar
+30,Manakondur,SC,Karimnagar,North,3,Karimnagar
+31,Huzurabad,GEN,Karimnagar,North,3,Karimnagar
+32,Husnabad,GEN,Karimnagar,North,3,Karimnagar
+33,Siddipet,GEN,Medak,North,6,Medak
+34,Medak,GEN,Medak,North,6,Medak
+35,Narayankhed,GEN,Medak,North,5,Zahirabad
+36,Andole,SC,Medak,North,5,Zahirabad
+37,Narsapur,GEN,Medak,North,6,Medak
+38,Zahirabad,SC,Medak,North,5,Zahirabad
+39,Sangareddy,GEN,Medak,North,6,Medak
+40,Patancheru,GEN,Medak,North,6,Medak
+41,Dubbak,GEN,Medak,North,6,Medak
+42,Gajwel,GEN,Medak,North,6,Medak
+43,Medchal,GEN,Rangareddy,Rangareddy,7,Malkajgiri
+44,Malkajgiri,GEN,Rangareddy,Rangareddy,7,Malkajgiri
+45,Quthbullapur,GEN,Rangareddy,Rangareddy,7,Malkajgiri
+46,Kukatpalle,GEN,Rangareddy,Rangareddy,7,Malkajgiri
+47,Uppal,GEN,Rangareddy,Rangareddy,7,Malkajgiri
+48,Ibrahimpatnam,GEN,Rangareddy,Rangareddy,14,Bhongir
+49,Lal Bahadur Nagar,GEN,Rangareddy,Rangareddy,7,Malkajgiri
+50,Maheswaram,GEN,Rangareddy,Rangareddy,10,Chevella
+51,Rajendranagar,GEN,Rangareddy,Rangareddy,10,Chevella
+52,Serilingampally,GEN,Rangareddy,Rangareddy,10,Chevella
+53,Chevella,SC,Rangareddy,Rangareddy,10,Chevella
+54,Pargi,GEN,Rangareddy,Rangareddy,10,Chevella
+55,Vicarabad,SC,Rangareddy,Rangareddy,10,Chevella
+56,Tandur,GEN,Rangareddy,Rangareddy,10,Chevella
+57,Musheerabad,GEN,Hyderabad,Hyderabad,8,Secunderabad
+58,Malakpet,GEN,Hyderabad,Hyderabad,9,Hyderabad
+59,Amberpet,GEN,Hyderabad,Hyderabad,8,Secunderabad
+60,Khairatabad,GEN,Hyderabad,Hyderabad,8,Secunderabad
+61,Jubilee Hills,GEN,Hyderabad,Hyderabad,8,Secunderabad
+62,Sanathnagar,GEN,Hyderabad,Hyderabad,8,Secunderabad
+63,Nampally,GEN,Hyderabad,Hyderabad,8,Secunderabad
+64,Karwan,GEN,Hyderabad,Hyderabad,9,Hyderabad
+65,Goshamahal,GEN,Hyderabad,Hyderabad,9,Hyderabad
+66,Charminar,GEN,Hyderabad,Hyderabad,9,Hyderabad
+67,Chandrayangutta,GEN,Hyderabad,Hyderabad,9,Hyderabad
+68,Yakutpura,GEN,Hyderabad,Hyderabad,9,Hyderabad
+69,Bahadurpura,GEN,Hyderabad,Hyderabad,9,Hyderabad
+70,Secunderabad,GEN,Hyderabad,Hyderabad,8,Secunderabad
+71,Secunderabad Cantt.,SC,Hyderabad,Hyderabad,7,Malkajgiri
+72,Kodangal,GEN,Mahabubnagar,South,11,Mahbubnagar
+73,Narayanpet,GEN,Mahabubnagar,South,11,Mahbubnagar
+74,Mahbubnagar,GEN,Mahabubnagar,South,11,Mahbubnagar
+75,Jadcherla,GEN,Mahabubnagar,South,11,Mahbubnagar
+76,Devarkadra,GEN,Mahabubnagar,South,11,Mahbubnagar
+77,Makthal,GEN,Mahabubnagar,South,11,Mahbubnagar
+78,Wanaparthy,GEN,Mahabubnagar,South,12,Nagarkurnool (SC)
+79,Gadwal,GEN,Mahabubnagar,South,12,Nagarkurnool (SC)
+80,Alampur,SC,Mahabubnagar,South,12,Nagarkurnool (SC)
+81,Nagarkurnool,GEN,Mahabubnagar,South,12,Nagarkurnool (SC)
+82,Achampet,SC,Mahabubnagar,South,12,Nagarkurnool (SC)
+83,Kalwakurthy,GEN,Mahabubnagar,South,12,Nagarkurnool (SC)
+84,Shadnagar,GEN,Mahabubnagar,South,11,Mahbubnagar
+85,Kollapur,GEN,Mahabubnagar,South,12,Nagarkurnool (SC)
+86,Devarakonda,ST,Nalgonda,South,13,Nalgonda
+87,Nagarjuna Sagar,GEN,Nalgonda,South,13,Nalgonda
+88,Miryalaguda,GEN,Nalgonda,South,13,Nalgonda
+89,Huzurnagar,GEN,Nalgonda,South,13,Nalgonda
+90,Kodad,GEN,Nalgonda,South,13,Nalgonda
+91,Suryapet,GEN,Nalgonda,South,13,Nalgonda
+92,Nalgonda,GEN,Nalgonda,South,13,Nalgonda
+93,Munugode,GEN,Nalgonda,South,14,Bhongir
+94,Bhongir,GEN,Nalgonda,South,14,Bhongir
+95,Nakrekal,SC,Nalgonda,South,14,Bhongir
+96,Thungathurthi,SC,Nalgonda,South,14,Bhongir
+97,Alair,GEN,Nalgonda,South,14,Bhongir
+98,Jangoan,GEN,Warangal,North,14,Bhongir
+99,Ghanpur,SC,Warangal,North,15,Warangal (SC)
+100,Palakurthi,GEN,Warangal,North,15,Warangal (SC)
+101,Dornakal,ST,Warangal,North,16,Mahabubabad (ST)
+102,Mahabubabad,ST,Warangal,North,16,Mahabubabad (ST)
+103,Narsampet,GEN,Warangal,North,16,Mahabubabad (ST)
+104,Parkal,GEN,Warangal,North,15,Warangal (SC)
+105,Warangal West,GEN,Warangal,North,15,Warangal (SC)
+106,Warangal East,GEN,Warangal,North,15,Warangal (SC)
+107,Waradhanapet,SC,Warangal,North,15,Warangal (SC)
+108,Bhupalpalle,GEN,Warangal,North,15,Warangal (SC)
+109,Mulug,ST,Warangal,North,16,Mahabubabad (ST)
+110,Pinapaka,ST,Khammam,South,16,Mahabubabad (ST)
+111,Yellandu,ST,Khammam,South,16,Mahabubabad (ST)
+112,Khammam,GEN,Khammam,South,17,Khammam
+113,Palair,GEN,Khammam,South,17,Khammam
+114,Madhira,SC,Khammam,South,17,Khammam
+115,Wyra,ST,Khammam,South,17,Khammam
+116,Sathupalle,SC,Khammam,South,17,Khammam
+117,Kothagudem,GEN,Khammam,South,17,Khammam
+118,Aswaraopeta,ST,Khammam,South,17,Khammam
+119,Bhadrachalam,ST,Khammam,South,16,Mahabubabad (ST)

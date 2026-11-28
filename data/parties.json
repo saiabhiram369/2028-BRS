@@ -1,0 +1,54 @@
+{
+ "INC": {
+  "name": "Indian National Congress",
+  "founded": "1885 (national)",
+  "role_now": "Governing party since Dec 7, 2023; Chief Minister A. Revanth Reddy",
+  "alliances": "2018: Praja Kutami with TDP, CPI and TJS. 2023: seat arrangement with CPI (Kothagudem)",
+  "facts": [
+   "Won 21 (2014), 19 (2018) and 64 (2023) Assembly seats",
+   "Won both by-elections held since 2023 (Secunderabad Cantonment, Jubilee Hills)",
+   "Twelve of its MLAs merged with TRS in 2019 (TNM)"
+  ],
+  "stated_positions": "Six guarantees (2023 manifesto); caste survey and 42% BC quota",
+  "record_section": "INC (Dec 2023–present)"
+ },
+ "BRS": {
+  "name": "Bharat Rashtra Samithi (formerly Telangana Rashtra Samithi)",
+  "founded": "2001 as TRS; renamed BRS in 2022",
+  "role_now": "Principal opposition; governed 2014–2023 under K. Chandrashekar Rao",
+  "alliances": "Contested 2014, 2018 and 2023 Assembly polls without a pre-poll alliance",
+  "facts": [
+   "Won 63 (2014), 88 (2018) and 39 (2023) Assembly seats",
+   "Won 9 of 17 Lok Sabha seats in 2019 and none in 2024",
+   "Lost two seats in by-elections since 2023; 10 MLAs elected on its ticket aligned with INC (still BRS on the Assembly's books)"
+  ],
+  "stated_positions": "Statehood-era water, power and welfare programmes; opposes the Congress government's record on guarantees",
+  "record_section": "BRS (2014–2023)"
+ },
+ "BJP": {
+  "name": "Bharatiya Janata Party",
+  "founded": "1980 (national)",
+  "role_now": "Opposition in the Assembly; governs at the Union level",
+  "alliances": "2014: with TDP. 2023: seat arrangement with Jana Sena",
+  "facts": [
+   "Won 5 (2014), 1 (2018) and 8 (2023) Assembly seats",
+   "Won 8 of 17 Lok Sabha seats in 2024 with 35.2% of the vote",
+   "Its Lok Sabha share has been 2.5 to 2.8 times its Assembly share in both cycles"
+  ],
+  "stated_positions": "National party platform; no Telangana governance record to assess",
+  "record_section": null
+ },
+ "AIMIM": {
+  "name": "All India Majlis-e-Ittehadul Muslimeen",
+  "founded": "1927 as MIM",
+  "role_now": "Holds 7 Hyderabad Assembly seats and the Hyderabad Lok Sabha seat",
+  "alliances": "No formal pre-poll alliance in the Assembly elections covered",
+  "facts": [
+   "Won 7 Assembly seats in each of 2014, 2018 and 2023",
+   "Contested 20 seats (2014), 8 (2018) and 9 (2023)",
+   "Retained Hyderabad Lok Sabha seat in 2019 and 2024"
+  ],
+  "stated_positions": "Hyderabad-centred representation",
+  "record_section": null
+ }
+}
