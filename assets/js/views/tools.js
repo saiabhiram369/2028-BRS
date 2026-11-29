@@ -46,7 +46,7 @@ function answer(qRaw) {
   }
   if (/delimit|153|seats increase/.test(q)) {
     const D = DATA.delim;
-    return { a: `<b>Assembly:</b> ${esc(D.assembly.status)}. <b>Lok Sabha:</b> ${esc(D.lok_sabha.status)}. <a class="link" href="#/delimitation">Open delimitation</a>.`, ev: 'Official record', src: [D.assembly.source_id, 'prs_delim', D.lok_sabha.source_id], lim: 'Proposed seat numbers are government statements, not bill text.' };
+    return { a: `<b>Lok Sabha:</b> 17 → ${D.lok_sabha.proposed_seats} projected. ${esc(D.lok_sabha.status)}. <b>Assembly:</b> ${esc(D.assembly.status)}. ${esc(D.assembly.proposed_rule)}. ${esc(D.assembly.projection)} <a class="link" href="#/delimitation">Open delimitation</a>.`, ev: 'Official record', src: [D.assembly.source_id, 'prs_delim', D.lok_sabha.source_id], lim: 'Proposed seat numbers are government statements, not bill text.' };
   }
   if (/by-?election|bypoll/.test(q)) {
     return { a: DATA.byelections.map((b) => `<b>${esc(b.constituency)}</b> (${fmt.date(b.date)}): ${b.winner_party}'s ${esc(b.winner)} won with ${fmt.int(b.winner_votes)}; BRS ${b.brs_position.toLowerCase()} with ${fmt.int(b.brs_votes)}.`).join('<br>'), ev: 'Independently verified finding', src: DATA.byelections.map((b) => b.source_id), lim: 'Two contests; small samples.' };

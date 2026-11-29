@@ -111,20 +111,21 @@ export function renderDelimitation(view) {
   const D = DATA.delim, c = DATA.constituencies, P = DATA.polling;
   const elect = d3.sum(P, (p) => p.electors_total);
   view.innerHTML = `<header class="page-head"><div><div class="eyebrow">Representation and boundaries</div><h1 class="h1">Delimitation</h1>
-    <p class="lede">How many seats Telangana has, why that number is frozen, and what is proposed. Status as of ${fmt.date(D.as_of)}.</p></div></header>
+    <p class="lede">How many seats Telangana has, why that number has been frozen, and what Parliament is now being asked to change. Status as of ${fmt.date(D.as_of)}; the reworked bills come up between 30 November and 3 December 2026.</p></div></header>
   <div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">
-    <div class="kpi">${icon('landmark')}<div><b class="num">119 → 153?</b><span>Assembly seats: current → AP Reorganisation Act target</span></div></div>
-    <div class="kpi">${icon('building-2')}<div><b class="num">17 → 26?</b><span>Lok Sabha seats: current → government's proposed figure</span></div></div>
+    <div class="kpi">${icon('building-2')}<div><b class="num">17 → 26?</b><span>Lok Sabha seats: now → projected (+50%)</span></div></div>
+    <div class="kpi">${icon('landmark')}<div><b class="num">119 → ~179?</b><span>Assembly seats: now → +50% (projection; some reports 182)</span></div></div>
     <div class="kpi">${icon('users')}<div><b class="num">${fmt.lakh(elect / 119)}</b><span>Average electors per Assembly seat (2023)</span></div></div>
-    <div class="kpi">${icon('scale')}<div><b class="num">19 SC · 12 ST</b><span>Reserved Assembly seats today</span></div></div></div>
+    <div class="kpi">${icon('scale')}<div><b class="num">33%</b><span>Seats proposed for women in the enlarged Houses, by 2029</span></div></div></div>
+  <div class="callout" style="margin-bottom:16px">${evBadge('Unverified information')} <b>Projections, not allocations.</b> On 27 November 2026 the Union Cabinet cleared the Delimitation (Second) Bill and the Constitution (132nd Amendment) Bill. As reported, they would raise Lok Sabha and Assembly seats in every state by 50%, cap the Lok Sabha at 850 (frozen until 2051) and each Assembly at 650, use the 2011 census, and reserve 33% of seats for women. None of this is law until both Houses pass the amendment with a special majority. ${srcLink('trib_bills', true)}</div>
   <section class="grid g2">
-    <div class="card"><div class="card-head"><div><h2>Assembly: 119 seats, frozen</h2><p class="sub">${esc(D.assembly.basis)}</p></div>${evBadge('Official record')}</div>
-      <dl class="kv"><dt>Statutory target</dt><dd>${D.assembly.statutory_target} seats</dd><dt>Provision</dt><dd>${esc(D.assembly.statute)}</dd><dt>Status</dt><dd>${esc(D.assembly.status)}</dd></dl>
-      <div class="callout" style="margin-top:12px">On July 25, 2025 the Supreme Court held that Section 26 is "subject to" Article 170, whose clause (3) bars readjusting the number of Assembly seats until the first census after 2026 is published. It rejected the comparison with Jammu and Kashmir, a Union Territory to which Article 170 does not apply. ${srcLink('bb_sc_delim', true)}</div>
-      <p class="note">Arithmetic only: at 2023 roll size, 153 seats would average ${fmt.lakh(elect / 153)} electors each against ${fmt.lakh(elect / 119)} today. New boundaries do not exist, so current results cannot be mapped onto them.</p></div>
-    <div class="card"><div class="card-head"><div><h2>Lok Sabha: 17 seats, proposal pending</h2><p class="sub">${esc(D.lok_sabha.basis)}</p></div>${evBadge('Political-party claim')}</div>
-      <dl class="kv"><dt>Proposed</dt><dd>${D.lok_sabha.proposed_seats} seats</dd><dt>Basis</dt><dd>${esc(D.lok_sabha.proposal)}</dd><dt>Status</dt><dd>${esc(D.lok_sabha.status)}</dd></dl>
-      <p class="note">The April 2026 package (Constitution 131st Amendment, Delimitation and UT Laws bills) would have raised the Lok Sabha cap from 550 to 850 and allowed delimitation on the 2011 census. The amendment failed on April 17, 2026 (298–230) ${srcLink('prs_delim', true)}. A special session is scheduled from November 30, 2026 ${srcLink('etv_special', true)}.</p></div>
+    <div class="card"><div class="card-head"><div><h2>Lok Sabha: 17 → 26 proposed</h2><p class="sub">${esc(D.lok_sabha.basis)}</p></div>${evBadge('Political-party claim')}</div>
+      <dl class="kv"><dt>Projected</dt><dd>${D.lok_sabha.proposed_seats} seats (+9)</dd><dt>Rule</dt><dd>${esc(D.lok_sabha.proposal)}</dd><dt>Status</dt><dd>${esc(D.lok_sabha.status)}</dd></dl>
+      <p class="note">The April 2026 package would also have raised the cap from 550 to 850 and used the 2011 census; the amendment failed on 17 April 2026 (298–230) ${srcLink('prs_delim', true)}. Telangana's share stays about 3.1% under a uniform increase. State-wise figure: ${srcLink('trib_states', true)}.</p></div>
+    <div class="card"><div class="card-head"><div><h2>Assembly: two tracks</h2><p class="sub">${esc(D.assembly.basis)}</p></div>${evBadge('Official record')}</div>
+      <dl class="kv"><dt>Current law</dt><dd>${esc(D.assembly.status)}</dd><dt>AP Reorganisation Act</dt><dd>${D.assembly.statutory_target} seats (${esc(D.assembly.statute)})</dd><dt>Proposed (Nov 2026)</dt><dd>${esc(D.assembly.proposed_rule)}</dd><dt>Projection</dt><dd>${esc(D.assembly.projection)}</dd></dl>
+      <div class="callout" style="margin-top:12px">On 25 July 2025 the Supreme Court held that Section 26 is "subject to" Article 170, whose clause (3) bars changing Assembly seat numbers until the first census after 2026 is published ${srcLink('bb_sc_delim', true)}. A constitutional amendment, as now proposed, would be needed to enlarge Assemblies sooner.</div>
+      <p class="note">Arithmetic only: at 2023 roll size, ~179 seats would average ${fmt.lakh(elect / 179)} electors each against ${fmt.lakh(elect / 119)} today. New boundaries do not exist, so current results cannot be mapped onto them.</p></div>
   </section>
   <section class="card" style="margin-top:16px"><div class="card-head"><div><h2>Stated positions</h2><p class="sub">Positions as stated by each actor; recorded, not endorsed</p></div></div>
     <div class="tw"><table class="t"><thead><tr><th>Actor</th><th>Position</th><th>Evidence</th><th>Source</th></tr></thead><tbody>${D.positions.map((p) => `<tr><td><b>${esc(p.actor)}</b></td><td>${esc(p.position)}</td><td>${evBadge(p.evidence_class)}</td><td>${srcLink(p.source_id, true)}</td></tr>`).join('')}</tbody></table></div></section>

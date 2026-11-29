@@ -11,7 +11,7 @@ An independent, static research platform: no server, no API keys, no tracking. E
 |---|---|
 | `#/overview` | Executive Intelligence Overview: KPIs, seat history, vote share, turnout, interactive map, insights, governance, developments |
 | `#/history/{2014,2018,2019,2023,2024,bye,local}` | Electoral History: party results, margins, regions, independents, alliances, transitions, Lok Sabha, by-elections, local bodies, turnout by sex |
-| `#/delimitation` | Delimitation: Assembly (119 → 153, frozen by Article 170(3)) and Lok Sabha (17 → 26 proposed) |
+| `#/delimitation` | Delimitation: Lok Sabha 17 → 26 and Assembly 119 → ~179 under the Nov 2026 bills (projections); current-law freeze and the 153-seat AP Reorganisation Act provision |
 | `#/constituencies` | Interactive map (party, vote share, margin, turnout, change, women vs men turnout, NOTA vs margin; district and parliamentary outlines; zoom, search) and sortable table |
 | `#/constituency/{1–119}` | Research dossier per seat: recorded MLA, results, candidates, 2023 polling profile, sources; CSV and PDF export |
 | `#/landscape` | INC, BRS, BJP, AIMIM profiles on one evidence standard |

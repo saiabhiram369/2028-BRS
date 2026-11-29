@@ -5,16 +5,18 @@
   "basis": "2008 delimitation (2001 census) of the undivided state; total frozen by Article 170(3)",
   "statutory_target": 153,
   "statute": "Section 26, Andhra Pradesh Reorganisation Act, 2014 (subject to Article 170)",
-  "status": "Not possible before the first census after 2026 is published (Supreme Court, Jul 25, 2025)",
-  "source_id": "bb_sc_delim"
+  "status": "Frozen under current law: no change before the first census after 2026 (Supreme Court, Jul 25, 2025)",
+  "proposed_rule": "Reworked bills cleared by the Cabinet on Nov 27, 2026 would raise every state Assembly by 50% (cap 650 MLAs), using the 2011 census",
+  "projection": "About 179 seats (119 + 50%, rounded; platform arithmetic). Some reports cite 182 (26 Lok Sabha seats × 7 segments). No official Telangana figure published.",
+  "source_id": "trib_bills"
  },
  "lok_sabha": {
   "current_seats": 17,
   "basis": "State allocation frozen on the 1971 census; boundaries from the 2008 delimitation",
   "proposed_seats": 26,
-  "proposal": "Uniform 50% increase in every state (government figures; not written into the April 2026 bill)",
-  "status": "April 2026 constitutional amendment failed (298–230). Fresh attempt scheduled for a special session from Nov 30, 2026",
-  "source_id": "etv_special"
+  "proposal": "Uniform 50% increase in every state; Lok Sabha capped at 850 (815 states, 35 UTs) and frozen until 2051",
+  "status": "April 2026 amendment failed (298–230). Reworked bills before the reconvened session, Nov 30–Dec 3, 2026",
+  "source_id": "trib_bills"
  },
  "positions": [
   {
@@ -37,14 +39,15 @@
   },
   {
    "actor": "Union government / BJP",
-   "position": "Says every state gains seats under a uniform 50% increase; delimitation commission headed by a Supreme Court judge with state panels",
+   "position": "Says a uniform 50% increase keeps every state's share: the five southern states would hold 195 of the Lok Sabha seats (23.87%, against 23.76% today)",
    "evidence_class": "Political-party claim",
-   "source_id": "etv_special"
+   "source_id": "trib_bills"
   }
  ],
  "limits": [
-  "No boundaries exist for a 153-seat Assembly; any mapping of current results onto new seats would be speculative and is not attempted here.",
-  "State-wise Lok Sabha numbers are government statements, not text in the April 2026 bill.",
-  "Reserved-seat counts after delimitation depend on census SC/ST populations not yet published."
+  "The bills had not been passed at the research cutoff; all new seat numbers are projections.",
+  "The Telangana Assembly figure (about 179, or 182 in some reports) is arithmetic, not an official allocation.",
+  "No boundaries exist for an enlarged Assembly; current results are not mapped onto new seats.",
+  "Reserved-seat counts, and the new 33% reservation for women, depend on how the commission applies the 2011 census."
  ]
 }
