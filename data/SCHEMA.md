@@ -23,3 +23,7 @@ All files are UTF-8 CSV with a header row unless noted. Built by `scripts/build_
 | `geo/telangana_ac.geojson`, `geo/telangana_ac.topo.json` | constituency polygon | `ac`, `pc` (2008 delimitation; Hindustan Times Labs, MIT) |
 
 **Evidence classes:** Official record · Independently verified finding · Government-reported claim · Political-party claim · Survey estimate · Statistical simulation · Unverified information · Insufficient verified data.
+
+## ac_district_2016.csv
+Today's 119 Assembly constituencies placed in present-day districts (Warangal Urban/Rural combined as "Hanumakonda + Warangal"), by largest area overlap of 2008 constituency boundaries with the unofficial ISB district map. Built by `scripts/build_ac_district.py`. Approximate: constituencies with `overlap_pct` < 90 straddle a district line.
+`ac`, `name`, `reservation`, `district_old`, `district` (largest overlap), `overlap_pct`, `second_district` and `second_pct` (if ≥ 5%).

@@ -1,0 +1,120 @@
+ac,name,reservation,district_old,district,overlap_pct,second_district,second_pct
+1,Sirpur,GEN,Adilabad,Kumram Bheem Asifabad,95.8,,
+2,Chennur,SC,Adilabad,Mancherial,99.6,,
+3,Bellampalle,SC,Adilabad,Mancherial,96.2,,
+4,Mancherial,GEN,Adilabad,Mancherial,99.7,,
+5,Asifabad,ST,Adilabad,Kumram Bheem Asifabad,83.8,Adilabad,14.1
+6,Khanapur,ST,Adilabad,Nirmal,50.1,Adilabad,30.6
+7,Adilabad,GEN,Adilabad,Adilabad,99.8,,
+8,Boath,ST,Adilabad,Adilabad,97.7,,
+9,Nirmal,GEN,Adilabad,Nirmal,96.1,,
+10,Mudhole,GEN,Adilabad,Nirmal,99.5,,
+11,Armur,GEN,Nizamabad,Nizamabad,99.7,,
+12,Bodhan,GEN,Nizamabad,Nizamabad,99.2,,
+13,Jukkal,SC,Nizamabad,Kamareddy,98.0,,
+14,Banswada,GEN,Nizamabad,Nizamabad,58.1,Kamareddy,41.9
+15,Yellareddy,GEN,Nizamabad,Kamareddy,97.0,,
+16,Kamareddy,GEN,Nizamabad,Kamareddy,98.8,,
+17,Nizamabad (Urban),GEN,Nizamabad,Nizamabad,100.0,,
+18,Nizamabad (Rural),GEN,Nizamabad,Nizamabad,99.2,,
+19,Balkonda,GEN,Nizamabad,Nizamabad,92.8,Rajanna Sircilla,6.7
+20,Koratla,GEN,Karimnagar,Jagtial,99.1,,
+21,Jagtial,GEN,Karimnagar,Jagtial,99.6,,
+22,Dharmapuri,SC,Karimnagar,Jagtial,74.5,Peddapalli,24.3
+23,Ramagundam,GEN,Karimnagar,Peddapalli,99.3,,
+24,Manthani,GEN,Karimnagar,Jayashankar Bhupalpally,70.3,Peddapalli,29.2
+25,Peddapalle,GEN,Karimnagar,Peddapalli,97.3,,
+26,Karimnagar,GEN,Karimnagar,Karimnagar,96.4,,
+27,Choppadandi,SC,Karimnagar,Karimnagar,49.3,Jagtial,37.0
+28,Vemulawada,GEN,Karimnagar,Rajanna Sircilla,61.4,Jagtial,38.5
+29,Sircilla,GEN,Karimnagar,Rajanna Sircilla,99.1,,
+30,Manakondur,SC,Karimnagar,Karimnagar,60.1,Rajanna Sircilla,25.0
+31,Huzurabad,GEN,Karimnagar,Karimnagar,75.3,Hanumakonda + Warangal,24.6
+32,Husnabad,GEN,Karimnagar,Siddipet,45.8,Hanumakonda + Warangal,27.6
+33,Siddipet,GEN,Medak,Siddipet,99.8,,
+34,Medak,GEN,Medak,Medak,98.5,,
+35,Narayankhed,GEN,Medak,Sangareddy,85.1,Medak,14.4
+36,Andole,SC,Medak,Sangareddy,77.6,Medak,22.4
+37,Narsapur,GEN,Medak,Medak,80.5,Sangareddy,19.5
+38,Zahirabad,SC,Medak,Sangareddy,99.0,,
+39,Sangareddy,GEN,Medak,Sangareddy,99.4,,
+40,Patancheru,GEN,Medak,Sangareddy,97.0,,
+41,Dubbak,GEN,Medak,Siddipet,78.0,Medak,21.8
+42,Gajwel,GEN,Medak,Siddipet,87.7,Medak,12.1
+43,Medchal,GEN,Rangareddy,Medchal-Malkajgiri,97.9,,
+44,Malkajgiri,GEN,Rangareddy,Medchal-Malkajgiri,93.2,Hyderabad,6.8
+45,Quthbullapur,GEN,Rangareddy,Medchal-Malkajgiri,96.4,,
+46,Kukatpalle,GEN,Rangareddy,Medchal-Malkajgiri,58.9,Rangareddy,27.4
+47,Uppal,GEN,Rangareddy,Medchal-Malkajgiri,72.9,Rangareddy,26.2
+48,Ibrahimpatnam,GEN,Rangareddy,Rangareddy,99.4,,
+49,Lal Bahadur Nagar,GEN,Rangareddy,Rangareddy,92.3,,
+50,Maheswaram,GEN,Rangareddy,Rangareddy,99.9,,
+51,Rajendranagar,GEN,Rangareddy,Rangareddy,96.7,,
+52,Serilingampally,GEN,Rangareddy,Rangareddy,98.8,,
+53,Chevella,SC,Rangareddy,Rangareddy,94.7,,
+54,Pargi,GEN,Rangareddy,Vikarabad,72.1,Mahabubnagar,25.9
+55,Vicarabad,SC,Rangareddy,Vikarabad,98.3,,
+56,Tandur,GEN,Rangareddy,Vikarabad,99.5,,
+57,Musheerabad,GEN,Hyderabad,Hyderabad,100.0,,
+58,Malakpet,GEN,Hyderabad,Hyderabad,59.1,Rangareddy,32.6
+59,Amberpet,GEN,Hyderabad,Hyderabad,56.3,Medchal-Malkajgiri,43.2
+60,Khairatabad,GEN,Hyderabad,Hyderabad,100.0,,
+61,Jubilee Hills,GEN,Hyderabad,Hyderabad,100.0,,
+62,Sanathnagar,GEN,Hyderabad,Hyderabad,88.7,Rangareddy,11.3
+63,Nampally,GEN,Hyderabad,Hyderabad,100.0,,
+64,Karwan,GEN,Hyderabad,Hyderabad,84.1,Rangareddy,15.9
+65,Goshamahal,GEN,Hyderabad,Hyderabad,100.0,,
+66,Charminar,GEN,Hyderabad,Hyderabad,75.5,Rangareddy,24.5
+67,Chandrayangutta,GEN,Hyderabad,Hyderabad,77.0,Rangareddy,23.0
+68,Yakutpura,GEN,Hyderabad,Hyderabad,99.9,,
+69,Bahadurpura,GEN,Hyderabad,Hyderabad,97.9,,
+70,Secunderabad,GEN,Hyderabad,Hyderabad,65.5,Medchal-Malkajgiri,34.5
+71,Secunderabad Cantt.,SC,Hyderabad,Hyderabad,87.2,Medchal-Malkajgiri,12.8
+72,Kodangal,GEN,Mahabubnagar,Vikarabad,57.5,Narayanpet,41.8
+73,Narayanpet,GEN,Mahabubnagar,Narayanpet,77.0,Mahabubnagar,22.9
+74,Mahbubnagar,GEN,Mahabubnagar,Mahabubnagar,100.0,,
+75,Jadcherla,GEN,Mahabubnagar,Mahabubnagar,82.7,Nagarkurnool,14.0
+76,Devarkadra,GEN,Mahabubnagar,Mahabubnagar,69.4,Wanaparthy,26.6
+77,Makthal,GEN,Mahabubnagar,Narayanpet,81.2,Wanaparthy,16.2
+78,Wanaparthy,GEN,Mahabubnagar,Wanaparthy,93.6,,
+79,Gadwal,GEN,Mahabubnagar,Jogulamba Gadwal,99.8,,
+80,Alampur,SC,Mahabubnagar,Jogulamba Gadwal,98.6,,
+81,Nagarkurnool,GEN,Mahabubnagar,Nagarkurnool,95.1,,
+82,Achampet,SC,Mahabubnagar,Nagarkurnool,99.6,,
+83,Kalwakurthy,GEN,Mahabubnagar,Rangareddy,59.0,Nagarkurnool,40.4
+84,Shadnagar,GEN,Mahabubnagar,Rangareddy,88.3,Mahabubnagar,11.5
+85,Kollapur,GEN,Mahabubnagar,Nagarkurnool,65.1,Wanaparthy,34.3
+86,Devarakonda,ST,Nalgonda,Nalgonda,99.4,,
+87,Nagarjuna Sagar,GEN,Nalgonda,Nalgonda,99.9,,
+88,Miryalaguda,GEN,Nalgonda,Nalgonda,94.9,,
+89,Huzurnagar,GEN,Nalgonda,Suryapet,99.9,,
+90,Kodad,GEN,Nalgonda,Suryapet,99.5,,
+91,Suryapet,GEN,Nalgonda,Suryapet,100.0,,
+92,Nalgonda,GEN,Nalgonda,Nalgonda,100.0,,
+93,Munugode,GEN,Nalgonda,Nalgonda,63.4,Yadadri Bhuvanagiri,36.2
+94,Bhongir,GEN,Nalgonda,Yadadri Bhuvanagiri,99.7,,
+95,Nakrekal,SC,Nalgonda,Nalgonda,74.1,Yadadri Bhuvanagiri,23.7
+96,Thungathurthi,SC,Nalgonda,Suryapet,62.0,Yadadri Bhuvanagiri,21.9
+97,Alair,GEN,Nalgonda,Yadadri Bhuvanagiri,88.3,Jangaon,11.3
+98,Jangoan,GEN,Warangal,Jangaon,58.1,Siddipet,41.8
+99,Ghanpur,SC,Warangal,Jangaon,72.0,Hanumakonda + Warangal,27.9
+100,Palakurthi,GEN,Warangal,Jangaon,51.1,Mahabubabad,26.5
+101,Dornakal,ST,Warangal,Mahabubabad,99.3,,
+102,Mahabubabad,ST,Warangal,Mahabubabad,96.8,,
+103,Narsampet,GEN,Warangal,Hanumakonda + Warangal,97.2,,
+104,Parkal,GEN,Warangal,Hanumakonda + Warangal,97.9,,
+105,Warangal West,GEN,Warangal,Hanumakonda + Warangal,100.0,,
+106,Warangal East,GEN,Warangal,Hanumakonda + Warangal,100.0,,
+107,Waradhanapet,SC,Warangal,Hanumakonda + Warangal,99.4,,
+108,Bhupalpalle,GEN,Warangal,Jayashankar Bhupalpally,89.2,Hanumakonda + Warangal,8.1
+109,Mulug,ST,Warangal,Mulugu,74.4,Mahabubabad,22.6
+110,Pinapaka,ST,Khammam,Bhadradri Kothagudem,95.0,,
+111,Yellandu,ST,Khammam,Bhadradri Kothagudem,53.7,Mahabubabad,31.3
+112,Khammam,GEN,Khammam,Khammam,100.0,,
+113,Palair,GEN,Khammam,Khammam,99.3,,
+114,Madhira,SC,Khammam,Khammam,99.2,,
+115,Wyra,ST,Khammam,Khammam,74.9,Bhadradri Kothagudem,25.1
+116,Sathupalle,SC,Khammam,Khammam,96.6,,
+117,Kothagudem,GEN,Khammam,Bhadradri Kothagudem,99.0,,
+118,Aswaraopeta,ST,Khammam,Bhadradri Kothagudem,70.4,,
+119,Bhadrachalam,ST,Khammam,Bhadradri Kothagudem,19.8,Mulugu,28.3

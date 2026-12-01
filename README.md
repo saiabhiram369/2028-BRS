@@ -46,6 +46,7 @@ python3 -I scripts/build_data.py       # rebuild election datasets from raw/ (ne
 python3 -I scripts/research_data.py    # rebuild curated research datasets
 python3 -I scripts/build_projection.py  # rebuild the delimitation projection from raw/delimitation_projection_model_2011.xlsx
 python3 -I scripts/build_district_geo.py # rebuild the 33-district map (needs geo2topo/toposimplify)
+python3 -I scripts/build_ac_district.py # place today's 119 constituencies in the 33 districts (needs shapely)
 node --test tests/*.test.mjs           # calculation tests
 python3 -I tests/test_data.py          # dataset integrity tests
 ```

@@ -39,6 +39,9 @@ pd_ = D('delimitation_projection_districts.csv'); pl = D('delimitation_projectio
 check('projection: 179 Assembly seats, 28 SC, 16 ST', [sum(int(r[k]) for r in pd_) for k in ('projected_seats', 'likely_sc', 'likely_st')] == [179, 28, 16])
 check('projection: 26 Lok Sabha seats using all 179 segments', len(pl) == 26 and sum(int(r['assembly_segments']) for r in pl) == 179)
 check('projection: old districts start from today\'s 119 seats', sum(int(r['seats_now']) for r in po) == 119)
+ad = D('ac_district_2016.csv'); dn = {r['district'] for r in pd_}
+check('today vs after: all 119 constituencies placed in a model district', len(ad) == 119 and {int(r['ac']) for r in ad} == set(range(1, 120)) and all(r['district'] in dn for r in ad))
+check('today vs after: official district counts (Hyderabad 15, Khammam 5, Bhadradri Kothagudem 5, Medchal-Malkajgiri 5)', all(sum(r['district'] == d for r in ad) == n for d, n in [('Hyderabad', 15), ('Khammam', 5), ('Bhadradri Kothagudem', 5), ('Medchal-Malkajgiri', 5)]))
 geo = json.load(open(os.path.join(ROOT, 'data', 'geo', 'telangana_ac.geojson')))
 check('boundaries: 119 features keyed 1..119', sorted(f['properties']['ac'] for f in geo['features']) == list(range(1, 120)))
 print(f"\n{len(fails)} failure(s)")

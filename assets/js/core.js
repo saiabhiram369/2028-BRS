@@ -26,6 +26,7 @@ const FILES = {
   timeline: 'timeline.csv', socio: 'socioeconomic_indicators.csv', byelections: 'by_elections.csv', composition: 'assembly_composition.csv',
   ls24: 'lok_sabha_2024_pc.csv', sources: 'sources.csv',
   projDistricts: 'delimitation_projection_districts.csv', projOld: 'delimitation_projection_old_districts.csv', projLS: 'delimitation_projection_lok_sabha.csv',
+  acDist: 'ac_district_2016.csv',
 };
 export const DATA = {};
 export async function loadCore() {
