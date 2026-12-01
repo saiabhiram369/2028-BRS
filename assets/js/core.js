@@ -33,8 +33,8 @@ export async function loadCore() {
   const typer = (row) => { for (const k in row) { const v = row[k]; if (v === '') row[k] = null; else if (/^-?\d+(\.\d+)?$/.test(v) && !/^0\d/.test(v)) row[k] = +v; } return row; };
   const entries = await Promise.all(Object.entries(FILES).map(async ([k, f]) => [k, await d3.csv('data/' + f, typer)]));
   for (const [k, v] of entries) DATA[k] = v;
-  const [parties, delim, topo, projSummary] = await Promise.all([d3.json('data/parties.json'), d3.json('data/delimitation.json'), d3.json('data/geo/telangana_ac.topo.json'), d3.json('data/delimitation_projection_summary.json')]);
-  Object.assign(DATA, { parties, delim, topo, projSummary });
+  const [parties, delim, topo, projSummary, distTopo] = await Promise.all([d3.json('data/parties.json'), d3.json('data/delimitation.json'), d3.json('data/geo/telangana_ac.topo.json'), d3.json('data/delimitation_projection_summary.json'), d3.json('data/geo/telangana_districts.topo.json')]);
+  Object.assign(DATA, { parties, delim, topo, projSummary, distTopo });
   DATA.acById = new Map(DATA.constituencies.map((c) => [c.ac, c]));
   DATA.srcById = new Map(DATA.sources.map((s) => [s.id, s]));
   DATA.pollById = new Map(DATA.polling.map((p) => [p.ac, p]));

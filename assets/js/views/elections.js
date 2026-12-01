@@ -128,19 +128,20 @@ export function renderDelimitation(view) {
       <p class="note">Arithmetic only: at 2023 roll size, ~179 seats would average ${fmt.lakh(elect / 179)} electors each against ${fmt.lakh(elect / 119)} today. New boundaries do not exist, so current results cannot be mapped onto them.</p></div>
   </section>
   <section class="card" style="margin-top:16px" id="projection"><div class="card-head"><div><h2>Projection model: where 179 Assembly and 26 Lok Sabha seats could fall</h2><p class="sub">Unofficial. Seats split across today's 33 districts by 2011 population; reserved seats by SC/ST population share. The Delimitation Commission will decide the real map.</p></div>${evBadge('Statistical simulation')}</div>
-    <div class="kpis" style="grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:12px">
-      <div class="kpi"><div><b class="num">${S.total_seats}</b><span>Assembly seats (119 × 1.5 = 178.5, rounded)</span></div></div>
-      <div class="kpi"><div><b class="num">${S.sc_seats} SC</b><span>${S.sc_share}% SC population (2011)</span></div></div>
-      <div class="kpi"><div><b class="num">${S.st_seats} ST</b><span>${S.st_share}% ST population (2011)</span></div></div>
-      <div class="kpi"><div><b class="num">${S.women_seats}</b><span>Seats for women (one-third, by rotation)</span></div></div>
-      <div class="kpi"><div><b class="num">${S.ls_seats}</b><span>Lok Sabha: ${S.ls_sc} SC, ${S.ls_st} ST, ${S.ls_women} women</span></div></div></div>
-    <div class="grid g2">
-      <div><h3 style="font-family:var(--serif);font-weight:500;margin:4px 0 8px">Seat gains by old district</h3><div class="chart" id="proj-old"></div>
-        <p class="note">Rangareddy, Medchal-Malkajgiri and Vikarabad together gain the most (${PO.find((r) => r.old_district === 'Rangareddy').seats_now} → ${PO.find((r) => r.old_district === 'Rangareddy').projected_seats}) because suburban population grew fastest between 2001 and 2011. Old-district totals are ±1 because today's districts cut across the old ones.</p></div>
-      <div><h3 style="font-family:var(--serif);font-weight:500;margin:4px 0 8px">26 projected Lok Sabha seats</h3>
-        <div class="tw" style="max-height:420px"><table class="t"><thead><tr><th class="n">#</th><th>Seat (estimated)</th><th>Status</th><th>Confidence</th><th class="n">Segments</th></tr></thead><tbody>${DATA.projLS.map((r) => `<tr title="${esc(r.composition)}"><td class="n">${r.no}</td><td><b>${esc(r.seat)}</b><br><small style="color:var(--muted)">${esc(r.composition)}</small></td><td>${esc(r.projected_status)}</td><td>${esc(r.confidence)}</td><td class="n">${r.assembly_segments}</td></tr>`).join('')}</tbody></table></div>
-        <p class="note">Built from whole Assembly segments (23 of 7, 3 of 6). Names and boundaries are estimates; SC/ST shares use district averages.</p></div>
+    <p class="note no-print" style="margin:0 0 8px">${icon('map-pin')} Tap a number to see where those seats are projected to fall.</p>
+    <div class="kpis proj-kpis" role="tablist" aria-label="Projection layers" style="grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:12px">
+      <button type="button" class="kpi" role="tab" data-proj="seats" aria-selected="true"><div><b class="num">${S.total_seats}</b><span>Assembly seats (119 × 1.5 = 178.5, rounded)</span></div></button>
+      <button type="button" class="kpi" role="tab" data-proj="sc" aria-selected="false"><div><b class="num">${S.sc_seats} SC</b><span>${S.sc_share}% SC population (2011)</span></div></button>
+      <button type="button" class="kpi" role="tab" data-proj="st" aria-selected="false"><div><b class="num">${S.st_seats} ST</b><span>${S.st_share}% ST population (2011)</span></div></button>
+      <button type="button" class="kpi" role="tab" data-proj="women" aria-selected="false"><div><b class="num">${S.women_seats}</b><span>Seats for women (one-third, by rotation)</span></div></button>
+      <button type="button" class="kpi" role="tab" data-proj="ls" aria-selected="false"><div><b class="num">${S.ls_seats}</b><span>Lok Sabha: ${S.ls_sc} SC, ${S.ls_st} ST, ${S.ls_women} women</span></div></button></div>
+    <div class="map-side proj-explorer" id="proj-explorer" style="margin-bottom:16px">
+      <div class="map-wrap"><div class="map-stage"><div class="chart" id="proj-map"></div><div class="map-legend" id="proj-legend"></div></div>
+        <p class="note">District boundaries: unofficial ISB map (MIT licence); Hanumakonda and Warangal shown together, as in the model.</p></div>
+      <aside id="proj-side" style="min-width:0"></aside>
     </div>
+    <div style="margin-top:4px"><h3 style="font-family:var(--serif);font-weight:500;margin:4px 0 8px">Seat gains by old district</h3><div class="chart" id="proj-old"></div>
+        <p class="note">Rangareddy, Medchal-Malkajgiri and Vikarabad together gain the most (${PO.find((r) => r.old_district === 'Rangareddy').seats_now} → ${PO.find((r) => r.old_district === 'Rangareddy').projected_seats}) because suburban population grew fastest between 2001 and 2011. Old-district totals are ±1 because today's districts cut across the old ones.</p></div>
     <details class="evidence"><summary>${icon('chevron-right')}District-by-district projection (33 districts; Hanumakonda and Warangal combined, 2011 census)</summary>
       <div class="tw" style="max-height:480px;margin-top:10px"><table class="t"><thead><tr><th>District</th><th>Old district</th><th class="n">Population 2011</th><th class="n">Exact quota</th><th class="n">Seats</th><th class="n">SC %</th><th class="n">Likely SC</th><th class="n">ST %</th><th class="n">Likely ST</th><th>Notes</th></tr></thead><tbody>${DATA.projDistricts.map((r) => `<tr><td><b>${esc(r.district)}</b></td><td>${esc(r.old_district)}</td><td class="n">${fmt.int(r.population_2011)}</td><td class="n">${r.exact_quota}</td><td class="n"><b>${r.projected_seats}</b></td><td class="n">${r.sc_pct}</td><td class="n">${r.likely_sc}</td><td class="n">${r.st_pct}</td><td class="n">${r.likely_st}</td><td style="min-width:240px">${esc(r.notes)}</td></tr>`).join('')}</tbody></table></div>
       <div class="more no-print"><button class="iconbtn" id="proj-dl">${icon('download')} Download projection (CSV)</button></div></details>
@@ -159,6 +160,7 @@ export function renderDelimitation(view) {
       <p class="note">Reserved seats today: ${c.filter((x) => x.reservation === 'SC').length} SC and ${c.filter((x) => x.reservation === 'ST').length} ST of 119. Their number after any delimitation depends on census SC/ST populations.</p></div>
   </section>`;
   hbarsGain(view.querySelector('#proj-old'), PO);
+  projExplorer(view);
   view.querySelector('#proj-dl').onclick = () => downloadCSV('telangana_delimitation_projection_districts.csv', DATA.projDistricts);
 }
 
@@ -178,4 +180,94 @@ function hbarsGain(el, rows) {
     });
   };
   draw(); window.addEventListener('resize', () => el.isConnected && draw());
+}
+
+// ---------- clickable projection explorer: where the projected seats fall ----------
+const PROJ_COL = { seats: ['#1E3550', '#D4B36A'], sc: ['#22324A', '#7AA2D6'], st: ['#21352C', '#4CAF7A'], women: ['#33263A', '#E08AB8'] };
+function projExplorer(view) {
+  const rows = DATA.projDistricts, by = new Map(rows.map((r) => [r.district, r]));
+  const topo = DATA.distTopo, geoms = topo.objects.d.geometries;
+  const names = [...new Set(geoms.map((g) => g.properties.district))];
+  const shapes = names.map((n) => ({ type: 'Feature', properties: { district: n }, geometry: topojson.merge(topo, geoms.filter((g) => g.properties.district === n)) }));
+  const lsSegs = DATA.projLS.map((s) => ({ ...s, parts: s.composition.split(',').map((p) => { const m = p.trim().match(/^(.+?)\s+(\d+)$/); return { district: m[1], n: +m[2] }; }) }));
+  let mode = 'seats', lsSel = 1;
+  const el = view.querySelector('#proj-map'), side = view.querySelector('#proj-side'), legend = view.querySelector('#proj-legend');
+
+  function value(r) { return mode === 'seats' ? r.projected_seats : mode === 'sc' ? r.likely_sc : mode === 'st' ? r.likely_st : r.projected_seats / 3; }
+  function draw() {
+    el.innerHTML = '';
+    const W = Math.max(280, el.clientWidth), H = Math.round(Math.min(620, W * 0.95));
+    const fc = { type: 'FeatureCollection', features: shapes };
+    const path = d3.geoPath(d3.geoMercator().fitExtent([[6, 6], [W - 6, H - 6]], fc));
+    const svg = d3.select(el).append('svg').attr('class', 'map-svg').style('overflow', 'hidden').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Map of projected seats by district');
+    let fill, labelOf, tipOf;
+    if (mode === 'ls') {
+      const sel = lsSegs.find((s) => s.no === lsSel), share = new Map(sel.parts.map((p) => [p.district, p.n]));
+      const col = /ST/.test(sel.projected_status) && !/lose/.test(sel.projected_status) ? '#4CAF7A' : /^SC$/.test(sel.projected_status) ? '#7AA2D6' : /SC or/.test(sel.projected_status) ? '#9FB7D9' : '#D4B36A';
+      const touched = (d) => lsSegs.filter((s) => s.parts.some((p) => p.district === d)).map((s) => s.seat);
+      fill = (d) => (share.has(d) ? col : 'color-mix(in srgb, var(--oth) 22%, var(--panel))');
+      labelOf = (d) => (share.has(d) ? share.get(d) : '');
+      tipOf = (d) => tipRows(d, [['Segments in this seat', share.get(d) || 0], ['Projected Assembly seats', by.get(d).projected_seats], ['Lok Sabha seats it feeds', touched(d).join(', ')]]);
+      legend.innerHTML = `<h4>${esc(sel.seat)}</h4><div class="row"><span><span class="sw" style="background:${col}"></span> ${esc(sel.projected_status)}</span><span>${sel.assembly_segments} seg.</span></div><div class="row"><span>Confidence</span><span>${esc(sel.confidence)}</span></div><div class="row"><span>SC / ST (est.)</span><span>${sel.sc_pct}% / ${sel.st_pct}%</span></div>`;
+    } else {
+      const [a, b] = PROJ_COL[mode], mx = d3.max(rows, value) || 1;
+      const s = d3.scaleLinear([0, mx], [0, 1]);
+      fill = (d) => { const v = value(by.get(d)); return mode !== 'seats' && mode !== 'women' && v === 0 ? 'color-mix(in srgb, var(--oth) 22%, var(--panel))' : d3.interpolateRgb(a, b)(0.18 + 0.82 * s(v)); };
+      labelOf = (d) => { const v = value(by.get(d)); return mode === 'women' ? '~' + Math.round(v) : v || ''; };
+      tipOf = (d) => { const r = by.get(d); const base = [['Projected seats', r.projected_seats], ['Exact quota', r.exact_quota], ['Old district', r.old_district]];
+        if (mode === 'sc') base.unshift(['Likely SC seats', r.likely_sc], ['SC population', r.sc_pct + '%']);
+        if (mode === 'st') base.unshift(['Likely ST seats', r.likely_st], ['ST population', r.st_pct + '%']);
+        if (mode === 'women') base.unshift(['Illustrative one-third', '~' + (r.projected_seats / 3).toFixed(1)]);
+        return tipRows(d, base) + (r.notes && mode !== 'seats' && mode !== 'women' ? `<div class="r" style="display:block;margin-top:4px;max-width:260px">${esc(r.notes)}</div>` : ''); };
+      const stops = d3.range(0, 1.01, 0.1).map((t) => d3.interpolateRgb(a, b)(0.18 + 0.82 * t));
+      const title = { seats: 'Projected Assembly seats', sc: 'Likely SC-reserved seats', st: 'Likely ST-reserved seats', women: "Women's seats (illustrative one-third)" }[mode];
+      legend.innerHTML = `<h4>${title}</h4><div class="ramp" style="background:linear-gradient(90deg,${stops.join(',')})"></div><div class="ramp-l"><span>${mode === 'women' ? '~0' : 0}</span><span>${mode === 'women' ? '~' + Math.round(mx) : mx}</span></div>`;
+    }
+    const gz = svg.append('g');
+    if (mode === 'ls') {
+      const sel = lsSegs.find((s) => s.no === lsSel), want = new Set(sel.parts.map((p) => p.district));
+      const [[x0, y0], [x1, y1]] = path.bounds({ type: 'FeatureCollection', features: shapes.filter((f) => want.has(f.properties.district)) });
+      const k = Math.max(1, Math.min(6, 0.7 / Math.max((x1 - x0) / W, (y1 - y0) / H)));
+      if (k > 1.15) gz.attr('transform', `translate(${W / 2},${H / 2}) scale(${k}) translate(${-(x0 + x1) / 2},${-(y0 + y1) / 2})`);
+      gz.attr('data-k', k);
+    }
+    gz.append('g').selectAll('path').data(shapes).join('path').attr('class', 'ac').attr('d', path).style('fill', (f) => fill(f.properties.district))
+      .attr('tabindex', 0).attr('aria-label', (f) => f.properties.district)
+      .on('pointermove', (ev, f) => tip(ev, tipOf(f.properties.district))).on('pointerleave', () => tip())
+      .on('click', (ev, f) => { if (mode === 'ls') { const s = lsSegs.find((x) => x.parts.some((p) => p.district === f.properties.district)); if (s) { lsSel = s.no; draw(); sideLS(); } } });
+    const kk = +gz.attr('data-k') > 1.15 ? +gz.attr('data-k') : 1;
+    gz.append('g').selectAll('text').data(shapes).join('text').attr('transform', (f) => `translate(${path.centroid(f)}) scale(${1 / kk})`).attr('text-anchor', 'middle').attr('dy', '0.35em')
+      .style('font-size', '11px').style('font-weight', 700).style('fill', '#fff').style('paint-order', 'stroke').style('stroke', 'rgba(11,18,28,.75)').style('stroke-width', '2.5px').style('pointer-events', 'none')
+      .text((f) => labelOf(f.properties.district));
+  }
+  function list(items) { return `<div class="dev-list" style="max-height:440px;overflow:auto">${items}</div>`; }
+  function sideDistricts() {
+    const cfg = {
+      seats: { h: `${DATA.projSummary.total_seats} Assembly seats by district`, p: 'Each district gets seats in proportion to its 2011 population (largest-remainder rounding). Hover a district for its exact quota.', k: (r) => r.projected_seats, f: () => true },
+      sc: { h: `Where the ${DATA.projSummary.sc_seats} SC seats are likely`, p: 'State total follows the SC population share (15.47%). Placement is judgement: the Delimitation Commission reserves the seats with the highest SC share, spread across the state.', k: (r) => r.likely_sc, f: (r) => r.likely_sc > 0 },
+      st: { h: `Where the ${DATA.projSummary.st_seats} ST seats are likely`, p: 'State total follows the ST population share (9.07%). Agency and Lambada belts carry most ST seats; placement is judgement.', k: (r) => r.likely_st, f: (r) => r.likely_st > 0 },
+      women: { h: `${DATA.projSummary.women_seats} seats for women`, p: "One-third of seats, including about one-third of SC and ST seats, are allotted by rotation, so which constituencies cannot be known yet. The map shows each district's one-third share only as an illustration.", k: (r) => '~' + Math.round(r.projected_seats / 3), f: () => true },
+    }[mode];
+    const items = rows.filter(cfg.f).sort((a, b) => (mode === 'women' ? b.projected_seats - a.projected_seats : cfg.k(b) - cfg.k(a) || b.projected_seats - a.projected_seats))
+      .map((r) => `<a href="#/delimitation" data-d="${esc(r.district)}" onclick="return false"><time>${cfg.k(r)}</time><span><b>${esc(r.district)}</b>${mode === 'sc' || mode === 'st' ? `<br><small style="color:var(--muted)">${esc(r.notes)}</small>` : `<small style="color:var(--muted)"> · ${esc(r.old_district)}</small>`}</span></a>`).join('');
+    side.innerHTML = `<h3 style="font-family:var(--serif);font-weight:500;margin:0 0 6px">${cfg.h}</h3><p class="note" style="margin:0 0 10px">${cfg.p}</p>${list(items)}${mode === 'women' ? '<p class="note">' + evBadge('Statistical simulation') + ' Illustrative only.</p>' : ''}`;
+    side.querySelectorAll('[data-d]').forEach((a) => a.addEventListener('click', () => {
+      d3.select(el).selectAll('path.ac').classed('sel', (f) => f.properties.district === a.dataset.d);
+      side.querySelectorAll('[data-d]').forEach((x) => (x.style.background = x === a ? 'var(--gold-soft)' : ''));
+    }));
+  }
+  function sideLS() {
+    side.innerHTML = `<h3 style="font-family:var(--serif);font-weight:500;margin:0 0 6px">26 projected Lok Sabha seats</h3><p class="note" style="margin:0 0 10px">Select a seat to see which districts its Assembly segments come from (numbers on the map). Names and boundaries are estimates.</p>
+      ${list(lsSegs.map((s) => `<a href="#/delimitation" data-ls="${s.no}" onclick="return false" style="${s.no === lsSel ? 'background:var(--gold-soft);border-radius:6px' : ''}"><time>${s.no}</time><span><b>${esc(s.seat)}</b><br><small style="color:var(--muted)">${esc(s.projected_status)} · ${esc(s.confidence)} · ${esc(s.composition)}</small></span></a>`).join(''))}`;
+    side.querySelectorAll('[data-ls]').forEach((a) => a.addEventListener('click', () => { lsSel = +a.dataset.ls; draw(); sideLS(); }));
+    const cur = side.querySelector(`[data-ls="${lsSel}"]`); if (cur) cur.scrollIntoView({ block: 'nearest' });
+  }
+  function set(m) {
+    mode = m;
+    view.querySelectorAll('.proj-kpis [data-proj]').forEach((b) => b.setAttribute('aria-selected', b.dataset.proj === m));
+    draw(); m === 'ls' ? sideLS() : sideDistricts();
+  }
+  view.querySelectorAll('.proj-kpis [data-proj]').forEach((b) => b.addEventListener('click', () => set(b.dataset.proj)));
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => el.isConnected && draw(), 150); });
+  set('seats');
 }
