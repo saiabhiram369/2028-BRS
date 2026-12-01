@@ -4,13 +4,13 @@ Every row carries a source and an evidence class. Evidence classes:
   Official record | Independently verified finding | Government-reported claim |
   Political-party claim | Survey estimate | Statistical simulation | Unverified information
 Implementation status (governance): Implemented | Partially implemented | Announced | Not implemented | Insufficient evidence
-Research cutoff: 2026-11-28.  Run: python3 -I scripts/research_data.py
+Research cutoff: 2026-12-01.  Run: python3 -I scripts/research_data.py
 """
 import csv, json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data')
-VERIFIED_ON = '2026-11-28'
+VERIFIED_ON = '2026-11-28'  # governance rows; delimitation updated 2026-12-01
 
 S = {  # source register
     'eci23': ('ECI Statistical Report, Telangana Assembly 2023 (Detailed Results; Constituency Data Summary)', 'Election Commission of India', 'https://www.eci.gov.in/statistical-reports', 'Official record'),
@@ -77,6 +77,9 @@ S = {  # source register
     'etv_special': ('Government confident of passing delimitation bill in special session (Nov 28, 2026)', 'ETV Bharat', 'https://www.etvbharat.com/en/bharat/its-all-about-numbers-as-an-apprehensive-nda-govt-desperately-looks-to-get-the-contentious-delimitation-bill-passed-in-parliament-enn26112805562', 'Journalism'),
     'trib_bills': ('Govt set for fresh bid on delimitation, women quota by 2029; Cabinet clears 3 reworked Bills (Nov 27, 2026)', 'The Tribune', 'https://www.tribuneindia.com/news/india/govt-lines-up-3-bills-to-roll-out-womens-quota-expand-house-seats-by-50/', 'Journalism reporting government sources'),
     'trib_states': ('Delimitation after December 3: how many seats will each state get? (Nov 28, 2026)', 'The Tribune', 'https://www.tribuneindia.com/news/india/delimitation-after-december-3-which-state-gets-how-many-seats-850-member-lok-sabha-bigger-assemblies-on-the-cards/', 'Journalism'),
+    'ani_ls': ('Lok Sabha passes Constitution (132nd Amendment) Bill and UT Laws (Amendment) Second Bill (Dec 1, 2026)', 'ANI', 'https://aninews.in/news/national/general-news/lok-sabha-passes-constitution-132nd-amendment-bill-and-union-territories-laws-amendment-second-bill-202620261201205644/', 'Journalism reporting legislature'),
+    'sf_ls': ('NDA pushes through delimitation and women\'s reservation Bills in Lok Sabha (Dec 1, 2026)', 'South First', 'https://thesouthfirst.com/beyond-south/after-a-day-of-stormy-proceedings-nda-pushes-through-delimitation-and-womens-reservation-bills-in-lok-sabha/', 'Independent journalism reporting legislature'),
+    'proj_model': ('Telangana Delimitation Projection Model (2011 Census), built 1 Dec 2026', 'TELANGANA 2028 research', 'https://github.com/saiabhiram369/2028-BRS/blob/main/raw/delimitation_projection_model_2011.xlsx', 'Statistical simulation'),
     'wiki_131': ('Constitution (131st Amendment) Bill, 2026: Lok Sabha vote of Apr 17, 2026', 'Wikipedia (citing PRS and AIR)', 'https://en.wikipedia.org/wiki/Next_Indian_general_election_in_Tamil_Nadu', 'Secondary compilation'),
 }
 
@@ -215,7 +218,8 @@ e('2025-07-25', 'Supreme Court rejects plea for Assembly delimitation in AP and 
 e('2026-04-16', 'Delimitation bills introduced in Lok Sabha', 'Constitution (131st Amendment) Bill would raise the Lok Sabha cap from 550 to 850 and allow delimitation on the 2011 census', 'Parliament of India', 'Official record', 'prs_delim', 'Delimitation')
 e('2026-04-17', 'Constitution (131st Amendment) Bill fails in Lok Sabha', '298 votes for, 230 against, short of the special majority; Delimitation Bill becomes infructuous', 'Parliament of India', 'Official record', 'prs_delim', 'Delimitation')
 e('2026-11-27', 'Cabinet clears reworked delimitation bills', 'Delimitation (Second) Bill and Constitution (132nd Amendment) Bill: Lok Sabha and Assembly seats up 50% in every state; Lok Sabha capped at 850 until 2051; Assemblies capped at 650; 2011 census; 33% of seats for women by 2029', 'Union Cabinet', 'Independently verified finding', 'trib_bills', 'Delimitation')
-e('2026-11-30', 'Reconvened Parliament session takes up delimitation bills', 'Lok Sabha Nov 30–Dec 1, then Rajya Sabha, by Dec 3; Telangana projected to rise from 17 to 26 Lok Sabha seats', 'Parliament of India', 'Unverified information', 'trib_bills', 'Scheduled')
+e('2026-11-30', 'Reconvened Parliament session takes up delimitation bills', 'Lok Sabha debates the Constitution (132nd Amendment), Delimitation (Second) and UT Laws (Amendment) Second Bills', 'Parliament of India', 'Independently verified finding', 'trib_bills', 'Delimitation')
+e('2026-12-01', 'Lok Sabha passes the delimitation and women\'s reservation bills', 'Constitution (132nd Amendment) Bill passed with a two-thirds majority; Delimitation (Second) Bill 363–166 (1 abstention). Rajya Sabha vote and ratification by at least half the state legislatures still needed', 'Parliament of India', 'Independently verified finding', 'sf_ls', 'Delimitation')
 e('2026-11-30', 'SIR final electoral roll due', 'Scheduled; not yet published at research cutoff', 'Election Commission of India', 'Official record', 'sf_sir_ext', 'Scheduled')
 
 SOC = []  # socio-economic indicators
@@ -309,7 +313,7 @@ LS24 = [  # 2024 Lok Sabha by PC: (pc, winner_2019, winner_2024, winner_name, ru
 
 
 DELIM = {
- 'as_of': '2026-11-28',
+ 'as_of': '2026-12-01',
  'assembly': {
   'current_seats': 119, 'basis': '2008 delimitation (2001 census) of the undivided state; total frozen by Article 170(3)',
   'statutory_target': 153, 'statute': 'Section 26, Andhra Pradesh Reorganisation Act, 2014 (subject to Article 170)',
@@ -320,15 +324,15 @@ DELIM = {
  'lok_sabha': {
   'current_seats': 17, 'basis': 'State allocation frozen on the 1971 census; boundaries from the 2008 delimitation',
   'proposed_seats': 26, 'proposal': 'Uniform 50% increase in every state; Lok Sabha capped at 850 (815 states, 35 UTs) and frozen until 2051',
-  'status': 'April 2026 amendment failed (298–230). Reworked bills before the reconvened session, Nov 30–Dec 3, 2026',
-  'source_id': 'trib_bills'},
+  'status': 'Passed by the Lok Sabha on Dec 1, 2026 (amendment by two-thirds; Delimitation Bill 363–166). Needs the Rajya Sabha, ratification by at least half the state legislatures, and the President\'s assent',
+  'source_id': 'sf_ls'},
  'positions': [
   {'actor': 'Government of Telangana / INC', 'position': 'Opposes population-only allocation; proposed a hybrid model and wider consultation (Apr 2026); wants Assembly seats raised to 153', 'evidence_class': 'Political-party claim', 'source_id': 'wire_hybrid'},
   {'actor': 'Telangana Legislative Assembly', 'position': 'Resolution (Mar 2025) against population-based Lok Sabha delimitation and for 153 Assembly seats', 'evidence_class': 'Official record', 'source_id': 'dh_tg_res'},
   {'actor': 'BRS', 'position': 'Working president K.T. Rama Rao attended the Chennai JAC opposing population-only delimitation (Mar 2025)', 'evidence_class': 'Independently verified finding', 'source_id': 'dh_jac'},
   {'actor': 'Union government / BJP', 'position': 'Says a uniform 50% increase keeps every state\'s share: the five southern states would hold 195 of the Lok Sabha seats (23.87%, against 23.76% today)', 'evidence_class': 'Political-party claim', 'source_id': 'trib_bills'},
  ],
- 'limits': ['The bills had not been passed at the research cutoff; all new seat numbers are projections.',
+ 'limits': ['The bills had passed only the Lok Sabha at the research cutoff; all new seat numbers are projections.',
             'The Telangana Assembly figure (about 179, or 182 in some reports) is arithmetic, not an official allocation.',
             'No boundaries exist for an enlarged Assembly; current results are not mapped onto new seats.',
             'Reserved-seat counts, and the new 33% reservation for women, depend on how the commission applies the 2011 census.'],

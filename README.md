@@ -11,7 +11,7 @@ An independent, static research platform: no server, no API keys, no tracking. E
 |---|---|
 | `#/overview` | Executive Intelligence Overview: KPIs, seat history, vote share, turnout, interactive map, insights, governance, developments |
 | `#/history/{2014,2018,2019,2023,2024,bye,local}` | Electoral History: party results, margins, regions, independents, alliances, transitions, Lok Sabha, by-elections, local bodies, turnout by sex |
-| `#/delimitation` | Delimitation: Lok Sabha 17 → 26 and Assembly 119 → ~179 under the Nov 2026 bills (projections); current-law freeze and the 153-seat AP Reorganisation Act provision |
+| `#/delimitation` | Delimitation: status of the 2026 bills (passed Lok Sabha 1 Dec 2026), Lok Sabha 17 → 26 and Assembly 119 → 179 projection model by district (unofficial), current-law freeze and the 153-seat AP Reorganisation Act provision |
 | `#/constituencies` | Interactive map (party, vote share, margin, turnout, change, women vs men turnout, NOTA vs margin; district and parliamentary outlines; zoom, search) and sortable table |
 | `#/constituency/{1–119}` | Research dossier per seat: recorded MLA, results, candidates, 2023 polling profile, sources; CSV and PDF export |
 | `#/landscape` | INC, BRS, BJP, AIMIM profiles on one evidence standard |
@@ -44,6 +44,7 @@ docs/                    METHODOLOGY.md · PRESENTATION_SCRIPT.md
 python3 -m http.server 8080            # then open http://localhost:8080
 python3 -I scripts/build_data.py       # rebuild election datasets from raw/ (needs pandas, numbers-parser, openpyxl, pdftotext)
 python3 -I scripts/research_data.py    # rebuild curated research datasets
+python3 -I scripts/build_projection.py  # rebuild the delimitation projection from raw/delimitation_projection_model_2011.xlsx
 node --test tests/*.test.mjs           # calculation tests
 python3 -I tests/test_data.py          # dataset integrity tests
 ```

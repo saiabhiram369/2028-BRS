@@ -1,4 +1,4 @@
-import { DATA, fmt, icon, esc, pc, mainOf, evidence, srcLink, evBadge, partyTag, printView, downloadCSV } from '../core.js';
+import { DATA, fmt, icon, esc, pc, mainOf, evidence, srcLink, evBadge, partyTag, printView, downloadCSV, tip, tipRows } from '../core.js';
 import { lines, histogram, scatter, hbars } from '../charts.js';
 import * as C from '../calc.js';
 import { facts } from './overview.js';
@@ -108,16 +108,16 @@ function lokSabha(el, e) {
 }
 
 export function renderDelimitation(view) {
-  const D = DATA.delim, c = DATA.constituencies, P = DATA.polling;
+  const D = DATA.delim, c = DATA.constituencies, P = DATA.polling, S = DATA.projSummary, PO = DATA.projOld;
   const elect = d3.sum(P, (p) => p.electors_total);
   view.innerHTML = `<header class="page-head"><div><div class="eyebrow">Representation and boundaries</div><h1 class="h1">Delimitation</h1>
-    <p class="lede">How many seats Telangana has, why that number has been frozen, and what Parliament is now being asked to change. Status as of ${fmt.date(D.as_of)}; the reworked bills come up between 30 November and 3 December 2026.</p></div></header>
+    <p class="lede">How many seats Telangana has, why that number has been frozen, and what Parliament is now being asked to change. Status as of ${fmt.date(D.as_of)}: the Lok Sabha passed the reworked bills on 1 December 2026; the Rajya Sabha vote is pending.</p></div></header>
   <div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">
     <div class="kpi">${icon('building-2')}<div><b class="num">17 → 26?</b><span>Lok Sabha seats: now → projected (+50%)</span></div></div>
     <div class="kpi">${icon('landmark')}<div><b class="num">119 → ~179?</b><span>Assembly seats: now → +50% (projection; some reports 182)</span></div></div>
     <div class="kpi">${icon('users')}<div><b class="num">${fmt.lakh(elect / 119)}</b><span>Average electors per Assembly seat (2023)</span></div></div>
     <div class="kpi">${icon('scale')}<div><b class="num">33%</b><span>Seats proposed for women in the enlarged Houses, by 2029</span></div></div></div>
-  <div class="callout" style="margin-bottom:16px">${evBadge('Unverified information')} <b>Projections, not allocations.</b> On 27 November 2026 the Union Cabinet cleared the Delimitation (Second) Bill and the Constitution (132nd Amendment) Bill. As reported, they would raise Lok Sabha and Assembly seats in every state by 50%, cap the Lok Sabha at 850 (frozen until 2051) and each Assembly at 650, use the 2011 census, and reserve 33% of seats for women. None of this is law until both Houses pass the amendment with a special majority. ${srcLink('trib_bills', true)}</div>
+  <div class="callout" style="margin-bottom:16px">${evBadge('Independently verified finding')} <b>Passed the Lok Sabha; not yet law.</b> On 1 December 2026 the Lok Sabha passed the Constitution (132nd Amendment) Bill by a two-thirds majority and the Delimitation (Second) Bill by 363 votes to 166 ${srcLink('sf_ls', true)}. As reported, they raise Lok Sabha and Assembly seats in every state by 50%, cap the Lok Sabha at 850 (frozen until 2051) and each Assembly at 650, use the 2011 census, and reserve 33% of seats for women ${srcLink('trib_bills', true)}. Still needed: the Rajya Sabha, ratification by at least half the state legislatures, and the President's assent. Seat numbers below remain projections.</div>
   <section class="grid g2">
     <div class="card"><div class="card-head"><div><h2>Lok Sabha: 17 → 26 proposed</h2><p class="sub">${esc(D.lok_sabha.basis)}</p></div>${evBadge('Political-party claim')}</div>
       <dl class="kv"><dt>Projected</dt><dd>${D.lok_sabha.proposed_seats} seats (+9)</dd><dt>Rule</dt><dd>${esc(D.lok_sabha.proposal)}</dd><dt>Status</dt><dd>${esc(D.lok_sabha.status)}</dd></dl>
@@ -127,6 +127,30 @@ export function renderDelimitation(view) {
       <div class="callout" style="margin-top:12px">On 25 July 2025 the Supreme Court held that Section 26 is "subject to" Article 170, whose clause (3) bars changing Assembly seat numbers until the first census after 2026 is published ${srcLink('bb_sc_delim', true)}. A constitutional amendment, as now proposed, would be needed to enlarge Assemblies sooner.</div>
       <p class="note">Arithmetic only: at 2023 roll size, ~179 seats would average ${fmt.lakh(elect / 179)} electors each against ${fmt.lakh(elect / 119)} today. New boundaries do not exist, so current results cannot be mapped onto them.</p></div>
   </section>
+  <section class="card" style="margin-top:16px" id="projection"><div class="card-head"><div><h2>Projection model: where 179 Assembly and 26 Lok Sabha seats could fall</h2><p class="sub">Unofficial. Seats split across today's 33 districts by 2011 population; reserved seats by SC/ST population share. The Delimitation Commission will decide the real map.</p></div>${evBadge('Statistical simulation')}</div>
+    <div class="kpis" style="grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:12px">
+      <div class="kpi"><div><b class="num">${S.total_seats}</b><span>Assembly seats (119 × 1.5 = 178.5, rounded)</span></div></div>
+      <div class="kpi"><div><b class="num">${S.sc_seats} SC</b><span>${S.sc_share}% SC population (2011)</span></div></div>
+      <div class="kpi"><div><b class="num">${S.st_seats} ST</b><span>${S.st_share}% ST population (2011)</span></div></div>
+      <div class="kpi"><div><b class="num">${S.women_seats}</b><span>Seats for women (one-third, by rotation)</span></div></div>
+      <div class="kpi"><div><b class="num">${S.ls_seats}</b><span>Lok Sabha: ${S.ls_sc} SC, ${S.ls_st} ST, ${S.ls_women} women</span></div></div></div>
+    <div class="grid g2">
+      <div><h3 style="font-family:var(--serif);font-weight:500;margin:4px 0 8px">Seat gains by old district</h3><div class="chart" id="proj-old"></div>
+        <p class="note">Rangareddy, Medchal-Malkajgiri and Vikarabad together gain the most (${PO.find((r) => r.old_district === 'Rangareddy').seats_now} → ${PO.find((r) => r.old_district === 'Rangareddy').projected_seats}) because suburban population grew fastest between 2001 and 2011. Old-district totals are ±1 because today's districts cut across the old ones.</p></div>
+      <div><h3 style="font-family:var(--serif);font-weight:500;margin:4px 0 8px">26 projected Lok Sabha seats</h3>
+        <div class="tw" style="max-height:420px"><table class="t"><thead><tr><th class="n">#</th><th>Seat (estimated)</th><th>Status</th><th>Confidence</th><th class="n">Segments</th></tr></thead><tbody>${DATA.projLS.map((r) => `<tr title="${esc(r.composition)}"><td class="n">${r.no}</td><td><b>${esc(r.seat)}</b><br><small style="color:var(--muted)">${esc(r.composition)}</small></td><td>${esc(r.projected_status)}</td><td>${esc(r.confidence)}</td><td class="n">${r.assembly_segments}</td></tr>`).join('')}</tbody></table></div>
+        <p class="note">Built from whole Assembly segments (23 of 7, 3 of 6). Names and boundaries are estimates; SC/ST shares use district averages.</p></div>
+    </div>
+    <details class="evidence"><summary>${icon('chevron-right')}District-by-district projection (33 districts; Hanumakonda and Warangal combined, 2011 census)</summary>
+      <div class="tw" style="max-height:480px;margin-top:10px"><table class="t"><thead><tr><th>District</th><th>Old district</th><th class="n">Population 2011</th><th class="n">Exact quota</th><th class="n">Seats</th><th class="n">SC %</th><th class="n">Likely SC</th><th class="n">ST %</th><th class="n">Likely ST</th><th>Notes</th></tr></thead><tbody>${DATA.projDistricts.map((r) => `<tr><td><b>${esc(r.district)}</b></td><td>${esc(r.old_district)}</td><td class="n">${fmt.int(r.population_2011)}</td><td class="n">${r.exact_quota}</td><td class="n"><b>${r.projected_seats}</b></td><td class="n">${r.sc_pct}</td><td class="n">${r.likely_sc}</td><td class="n">${r.st_pct}</td><td class="n">${r.likely_st}</td><td style="min-width:240px">${esc(r.notes)}</td></tr>`).join('')}</tbody></table></div>
+      <div class="more no-print"><button class="iconbtn" id="proj-dl">${icon('download')} Download projection (CSV)</button></div></details>
+    <details class="evidence"><summary>${icon('chevron-right')}Method and known gaps</summary>
+      <ul class="insights" style="margin-top:8px"><li><span><b>Seats:</b> 179 split across districts in proportion to 2011 population using largest-remainder rounding (exact quotas shown). Set the total to 178 and the allocation shifts by one seat.</span></li>
+      <li><span><b>Reserved seats:</b> state totals follow population share (28 SC, 16 ST). Which districts and constituencies get them is judgement: the Commission reserves seats with the highest SC/ST share, spread across the state.</span></li>
+      <li><span><b>Women:</b> one-third of seats, including about one-third of SC and ST seats, allotted by rotation, so which constituencies cannot be predicted.</span></li>
+      <li><span><b>Gaps:</b> Hyderabad and Vikarabad SC/ST counts are estimates; Hanumakonda and Warangal are merged because 2011 figures follow pre-2021 boundaries; Mulugu (quota 1.51) and the 16th ST seat are rounding or judgement calls.</span></li>
+      <li><span><b>Sources:</b> 2011 Census district populations (citypopulation.de, district pages); bill provisions as reported by PRS and The Tribune. The model workbook is in the repository: ${srcLink('proj_model', true)}.</span></li></ul></details>
+  </section>
   <section class="card" style="margin-top:16px"><div class="card-head"><div><h2>Stated positions</h2><p class="sub">Positions as stated by each actor; recorded, not endorsed</p></div></div>
     <div class="tw"><table class="t"><thead><tr><th>Actor</th><th>Position</th><th>Evidence</th><th>Source</th></tr></thead><tbody>${D.positions.map((p) => `<tr><td><b>${esc(p.actor)}</b></td><td>${esc(p.position)}</td><td>${evBadge(p.evidence_class)}</td><td>${srcLink(p.source_id, true)}</td></tr>`).join('')}</tbody></table></div></section>
   <section class="grid g2" style="margin-top:16px">
@@ -134,4 +158,24 @@ export function renderDelimitation(view) {
     <div class="card"><div class="card-head"><div><h2>Limits of this analysis</h2></div></div><ul class="insights">${D.limits.map((l) => `<li><span>${esc(l)}</span></li>`).join('')}</ul>
       <p class="note">Reserved seats today: ${c.filter((x) => x.reservation === 'SC').length} SC and ${c.filter((x) => x.reservation === 'ST').length} ST of 119. Their number after any delimitation depends on census SC/ST populations.</p></div>
   </section>`;
+  hbarsGain(view.querySelector('#proj-old'), PO);
+  view.querySelector('#proj-dl').onclick = () => downloadCSV('telangana_delimitation_projection_districts.csv', DATA.projDistricts);
+}
+
+function hbarsGain(el, rows) {
+  const draw = () => {
+    el.innerHTML = '';
+    const W = Math.max(280, el.clientWidth), bh = 18, gap = 9, L = 110, H = rows.length * (bh + gap);
+    const x = d3.scaleLinear([0, d3.max(rows, (r) => r.projected_seats)], [L, W - 115]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Current and projected Assembly seats by old district');
+    rows.forEach((r, i) => {
+      const y = i * (bh + gap);
+      svg.append('text').attr('x', L - 8).attr('y', y + bh / 2 + 4).attr('text-anchor', 'end').style('fill', 'var(--text)').text(r.old_district);
+      svg.append('rect').attr('x', L).attr('y', y).attr('height', bh).attr('rx', 2).attr('width', x(r.projected_seats) - L).style('fill', 'var(--gold)').style('opacity', 0.35);
+      svg.append('rect').attr('x', L).attr('y', y + 4).attr('height', bh - 8).attr('rx', 2).attr('width', x(r.seats_now) - L).style('fill', 'var(--gold)')
+        .on('pointermove', (ev) => tip(ev, tipRows(r.old_district, [['Seats now', r.seats_now], ['Projected', r.projected_seats], ['Gain', '+' + r.gain], ['SC now → projected', `${r.sc_now} → ${r.sc_projected}`], ['ST now → projected', `${r.st_now} → ${r.st_projected}`]]))).on('pointerleave', () => tip());
+      svg.append('text').attr('x', x(r.projected_seats) + 6).attr('y', y + bh / 2 + 4).style('fill', 'var(--text)').text(`${r.seats_now} → ${r.projected_seats} (+${r.gain})`);
+    });
+  };
+  draw(); window.addEventListener('resize', () => el.isConnected && draw());
 }

@@ -25,6 +25,7 @@ const FILES = {
   polling: 'polling_2023.csv', changes: 'representation_changes.csv', local: 'results_local_bodies.csv', governance: 'governance_commitments.csv',
   timeline: 'timeline.csv', socio: 'socioeconomic_indicators.csv', byelections: 'by_elections.csv', composition: 'assembly_composition.csv',
   ls24: 'lok_sabha_2024_pc.csv', sources: 'sources.csv',
+  projDistricts: 'delimitation_projection_districts.csv', projOld: 'delimitation_projection_old_districts.csv', projLS: 'delimitation_projection_lok_sabha.csv',
 };
 export const DATA = {};
 export async function loadCore() {
@@ -32,8 +33,8 @@ export async function loadCore() {
   const typer = (row) => { for (const k in row) { const v = row[k]; if (v === '') row[k] = null; else if (/^-?\d+(\.\d+)?$/.test(v) && !/^0\d/.test(v)) row[k] = +v; } return row; };
   const entries = await Promise.all(Object.entries(FILES).map(async ([k, f]) => [k, await d3.csv('data/' + f, typer)]));
   for (const [k, v] of entries) DATA[k] = v;
-  const [parties, delim, topo] = await Promise.all([d3.json('data/parties.json'), d3.json('data/delimitation.json'), d3.json('data/geo/telangana_ac.topo.json')]);
-  Object.assign(DATA, { parties, delim, topo });
+  const [parties, delim, topo, projSummary] = await Promise.all([d3.json('data/parties.json'), d3.json('data/delimitation.json'), d3.json('data/geo/telangana_ac.topo.json'), d3.json('data/delimitation_projection_summary.json')]);
+  Object.assign(DATA, { parties, delim, topo, projSummary });
   DATA.acById = new Map(DATA.constituencies.map((c) => [c.ac, c]));
   DATA.srcById = new Map(DATA.sources.map((s) => [s.id, s]));
   DATA.pollById = new Map(DATA.polling.map((p) => [p.ac, p]));

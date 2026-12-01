@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-28",
+ "as_of": "2026-12-01",
  "assembly": {
   "current_seats": 119,
   "basis": "2008 delimitation (2001 census) of the undivided state; total frozen by Article 170(3)",
@@ -15,8 +15,8 @@
   "basis": "State allocation frozen on the 1971 census; boundaries from the 2008 delimitation",
   "proposed_seats": 26,
   "proposal": "Uniform 50% increase in every state; Lok Sabha capped at 850 (815 states, 35 UTs) and frozen until 2051",
-  "status": "April 2026 amendment failed (298–230). Reworked bills before the reconvened session, Nov 30–Dec 3, 2026",
-  "source_id": "trib_bills"
+  "status": "Passed by the Lok Sabha on Dec 1, 2026 (amendment by two-thirds; Delimitation Bill 363–166). Needs the Rajya Sabha, ratification by at least half the state legislatures, and the President's assent",
+  "source_id": "sf_ls"
  },
  "positions": [
   {
@@ -45,7 +45,7 @@
   }
  ],
  "limits": [
-  "The bills had not been passed at the research cutoff; all new seat numbers are projections.",
+  "The bills had passed only the Lok Sabha at the research cutoff; all new seat numbers are projections.",
   "The Telangana Assembly figure (about 179, or 182 in some reports) is arithmetic, not an official allocation.",
   "No boundaries exist for an enlarged Assembly; current results are not mapped onto new seats.",
   "Reserved-seat counts, and the new 33% reservation for women, depend on how the commission applies the 2011 census."

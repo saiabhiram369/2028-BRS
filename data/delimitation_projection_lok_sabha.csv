@@ -1,0 +1,27 @@
+no,seat,projected_status,confidence,assembly_segments,composition,population_2011_est,sc_pct,st_pct,notes
+1,Bhadrachalam–Kothagudem (NEW),ST,Likely,7,"Bhadradri Kothagudem 5, Mulugu 1, Jayashankar Bhupalpally 1",1572314,15.0,31.6,Highest ST share of any projected seat.
+2,Adilabad,ST,Likely,7,"Adilabad 4, Kumram Bheem Asifabad 3",1224784,14.8,29.2,ST today.
+3,Mahabubabad,General (could lose ST),Toss-up,7,"Mahabubabad 4, Hanumakonda + Warangal 2, Jayashankar Bhupalpally 1",1382796,16.1,24.8,"ST today. Only 2 ST seats statewide and this ranks 3rd; stays ST only if its lines keep the Bhadradri agency areas, as today."
+4,Mancherial (NEW),SC,Very likely,7,"Mancherial 4, Nirmal 3",1339100,20.9,8.8,Reported as likely HQ of a new Parliament seat.
+5,Nagarkurnool,SC,Likely,7,"Nagarkurnool 4, Wanaparthy 2, Rangareddy 1",1435112,18.9,10.3,SC today. Rises to ~20.7% SC if paired with Gadwal instead of Wanaparthy.
+6,Khammam,SC or General,Toss-up,7,Khammam 7,1401639,19.9,14.2,2 of these 7 seats become SC; boundaries decide.
+7,Siddipet (NEW),SC or General,Toss-up,7,"Siddipet 5, Jangaon 2",1368726,19.2,4.9,2 of these 7 seats become SC; boundaries decide.
+8,Suryapet (NEW),SC or General,Toss-up,7,"Suryapet 6, Nalgonda 1",1301862,18.8,12.9,2 of these 7 seats become SC; boundaries decide.
+9,Peddapalli,SC or General,Toss-up,7,"Peddapalli 4, Jagtial 2, Karimnagar 1",1390714,18.6,1.9,SC today. 2 of these 7 seats become SC.
+10,Karimnagar,SC or General,Toss-up,7,"Karimnagar 4, Rajanna Sircilla 3",1356515,18.5,2.5,2 of these 7 seats become SC; boundaries decide.
+11,Nalgonda,SC or General,Toss-up,7,Nalgonda 7,1416114,18.1,12.9,2 of these 7 seats become SC; boundaries decide.
+12,Warangal,SC or General,Toss-up,7,Hanumakonda + Warangal 7,1399529,18.0,7.7,"SC today, but lowest SC share of the 7 contenders, so most at risk."
+13,Chevella–Vikarabad,General,Likely,7,"Vikarabad 5, Rangareddy 2",1303488,17.8,8.4,
+14,Gadwal–Narayanpet (NEW),General,Likely,7,"Jogulamba Gadwal 3, Narayanpet 3, Wanaparthy 1",1369450,17.8,3.9,
+15,Medak,General,Likely,7,"Medak 4, Sangareddy 3",1340288,17.3,7.9,
+16,Bhongir,General,Likely,7,"Yadadri Bhuvanagiri 4, Jangaon 1, Rangareddy 2",1325512,17.1,6.5,
+17,Zaheerabad,General,Likely,6,"Kamareddy 3, Sangareddy 3",1157397,16.9,7.0,
+18,Armur–Koratla (NEW),General,Likely,7,"Nizamabad 3, Nirmal 1, Jagtial 3",1357848,15.3,5.5,
+19,Nizamabad,General,Likely,7,"Nizamabad 5, Kamareddy 2",1371580,14.4,7.3,
+20,Mahabubnagar,General,Likely,7,"Mahabubnagar 5, Rangareddy 2",1296251,14.0,9.8,
+21,Hyderabad,General,Very likely,7,Hyderabad 7,1380163,6.3,1.2,
+22,Hyderabad South (NEW),General,Very likely,6,"Hyderabad 3, Rangareddy 3",1156021,9.9,3.4,
+23,Secunderabad,General,Very likely,7,Hyderabad 7,1380163,6.3,1.2,
+24,Malkajgiri,General,Very likely,7,"Medchal-Malkajgiri 4, Hyderabad 3",1404856,8.1,1.8,
+25,Medchal–Quthbullapur (NEW),General,Very likely,7,Medchal-Malkajgiri 7,1423376,9.4,2.3,
+26,Serilingampally–Patancheru (NEW),General,Likely,6,"Rangareddy 3, Sangareddy 2, Medchal-Malkajgiri 1",1149769,14.4,5.1,
