@@ -40,6 +40,10 @@ check('projection: 179 Assembly seats, 28 SC, 16 ST', [sum(int(r[k]) for r in pd
 check('projection: 26 Lok Sabha seats using all 179 segments', len(pl) == 26 and sum(int(r['assembly_segments']) for r in pl) == 179)
 check('projection: old districts start from today\'s 119 seats', sum(int(r['seats_now']) for r in po) == 119)
 ad = D('ac_district_2016.csv'); dn = {r['district'] for r in pd_}
+rv = D('delimitation_reserved_projection.csv'); sq = D('delimitation_sc_district_quota.csv')
+check('reserved projection: 28 SC and 16 ST proposed seats', sum(r['category'] == 'SC' and r['status'] != 'Model alternative' for r in rv) == 28 and sum(r['category'] == 'ST' for r in rv) == 16)
+check('reserved projection: SC district quotas sum to 28 and match the list', sum(int(r['sc_seats_commission_method']) for r in sq) == 28 and all(sum(x['district'] == q['district'] and x['category'] == 'SC' and x['status'] != 'Model alternative' for x in rv) == int(q['sc_seats_commission_method']) for q in sq))
+check('reserved projection: today\'s AC numbers valid', all(1 <= int(n) <= 119 for r in rv for n in r['today_ac'].split(';') if n))
 check('today vs after: all 119 constituencies placed in a model district', len(ad) == 119 and {int(r['ac']) for r in ad} == set(range(1, 120)) and all(r['district'] in dn for r in ad))
 check('today vs after: official district counts (Hyderabad 15, Khammam 5, Bhadradri Kothagudem 5, Medchal-Malkajgiri 5)', all(sum(r['district'] == d for r in ad) == n for d, n in [('Hyderabad', 15), ('Khammam', 5), ('Bhadradri Kothagudem', 5), ('Medchal-Malkajgiri', 5)]))
 geo = json.load(open(os.path.join(ROOT, 'data', 'geo', 'telangana_ac.geojson')))

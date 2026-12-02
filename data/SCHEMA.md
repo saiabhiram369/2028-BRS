@@ -27,3 +27,10 @@ All files are UTF-8 CSV with a header row unless noted. Built by `scripts/build_
 ## ac_district_2016.csv
 Today's 119 Assembly constituencies placed in present-day districts (Warangal Urban/Rural combined as "Hanumakonda + Warangal"), by largest area overlap of 2008 constituency boundaries with the unofficial ISB district map. Built by `scripts/build_ac_district.py`. Approximate: constituencies with `overlap_pct` < 90 straddle a district line.
 `ac`, `name`, `reservation`, `district_old`, `district` (largest overlap), `overlap_pct`, `second_district` and `second_pct` (if ≥ 5%).
+
+## delimitation_reserved_projection.csv
+Projected SC/ST reserved Assembly seats after delimitation (179 seats, 2011 census). Built by `scripts/build_reserved.py`. SC district counts follow the Election Commission's procedure (district SC quotas by SC population, largest remainder; then the highest-SC-share areas inside each district). ST seats follow the highest ST share statewide (district counts from the projection model). Names are projected core areas, not official constituency names.
+`category` (SC/ST), `no`, `proposed_seat`, `district`, `status` (Stays reserved / One of two stays / New / Model alternative), `confidence` (High / Medium / Low / Toss-up), `today_ac` (today's constituency numbers, `;`-separated), `basis`, `model_agrees`.
+
+## delimitation_sc_district_quota.csv
+`district`, `sc_population` (2011), `sc_quota_exact` (district SC population ÷ state SC population × 28), `sc_seats_commission_method`, `sc_seats_model`.

@@ -1,0 +1,47 @@
+category,no,proposed_seat,district,status,confidence,today_ac,basis,model_agrees
+SC,1,Secunderabad Cantonment,Hyderabad,Stays reserved,High,71,Reserved today; highest SC share in the district,yes
+SC,2,Chevella,Rangareddy,Stays reserved,High,53,Reserved today,yes
+SC,3,Vikarabad,Vikarabad,Stays reserved,High,55,Reserved today,yes
+SC,4,Wardhannapet,Hanumakonda + Warangal,Stays reserved,High,107,Reserved today,yes
+SC,5,Nakrekal,Nalgonda,Stays reserved,High,95,Reserved today,yes
+SC,6,Thungathurthi,Suryapet,Stays reserved,High,96,Reserved today,yes
+SC,7,Achampet,Nagarkurnool,Stays reserved,High,82,Reserved today,yes
+SC,8,Dharmapuri,Jagtial,Stays reserved,High,22,Reserved today,yes
+SC,9,Jukkal,Kamareddy,Stays reserved,High,13,Reserved today,yes
+SC,10,Alampur,Jogulamba Gadwal,Stays reserved,High,80,Reserved today,yes
+SC,11,Station Ghanpur,Jangaon,Stays reserved,High,99,Reserved today,yes
+SC,12,Madhira,Khammam,One of two stays,Medium,114,District quota falls to 1; Sathupalli (116) would become general,yes
+SC,13,Andole,Sangareddy,One of two stays,Medium,36,District quota falls to 1; Zaheerabad (38) would become general,yes
+SC,14,Bellampalli or Chennur,Mancherial,One of two stays,Toss-up,3;2,District quota falls to 1; the other becomes general,yes
+SC,15,Choppadandi or Manakondur,Karimnagar,One of two stays,Toss-up,27;30,District quota falls to 1; the other becomes general,yes
+SC,16,Gajwel,Siddipet,New,Medium,42,District gets its first SC seat; Gajwel was SC-reserved until 2008,yes
+SC,17,Alair,Yadadri Bhuvanagiri,New,Medium,97,District gets its first SC seat; Alair was SC-reserved until 2008,yes
+SC,18,Sircilla rural,Rajanna Sircilla,New,Medium,29;28,District gets its first SC seat; old Nerella SC seat area (abolished 2008),yes
+SC,19,Dharmaram–Sultanabad,Peddapalli,New,Medium,25,District gets its first SC seat; old Medaram SC seat area (abolished 2008),yes
+SC,20,Ibrahimpatnam,Rangareddy,New,Medium,48,Second SC seat for the district; older SC belt,yes
+SC,21,Parkal–Atmakur belt,Hanumakonda + Warangal,New,Low,104,Second SC seat for the district; exact area needs mandal data,yes
+SC,22,Ramayampet–Chegunta belt,Medak,New,Low,34,District gets its first SC seat; exact area needs mandal data,yes
+SC,23,Kothagudem,Bhadradri Kothagudem,New,Low,117,Only non-ST seat in the district; Commission method gives the district 1 SC seat,no
+SC,24,Malkajgiri–Alwal,Medchal-Malkajgiri,New,Low,44,District's first SC seat (Commission method only),no
+SC,25,Armur–Balkonda belt,Nizamabad,New,Low,11;19,Commission method only; exact area needs mandal data,no
+SC,26,Devarkadra–Jadcherla rural,Mahabubnagar,New,Low,76;75,Commission method only; exact area needs mandal data,no
+SC,27,Mudhole–Bhainsa rural,Nirmal,New,Low,10,Commission method only; exact area needs mandal data,no
+SC,28,Thorrur–Kuravi belt,Mahabubabad,New,Low,100,Commission method only; exact area needs mandal data,no
+ST,1,Mulugu,Mulugu,Stays reserved,High,109,Reserved today; agency area,yes
+ST,2,Bhadrachalam,Bhadradri Kothagudem,Stays reserved,High,119,Reserved today; agency area,yes
+ST,3,Pinapaka,Bhadradri Kothagudem,Stays reserved,High,110,Reserved today; agency area,yes
+ST,4,Aswaraopeta,Bhadradri Kothagudem,Stays reserved,High,118,Reserved today; agency area,yes
+ST,5,Yellandu,Bhadradri Kothagudem,Stays reserved,High,111,Reserved today; agency area,yes
+ST,6,Mahabubabad,Mahabubabad,Stays reserved,High,102,Reserved today,yes
+ST,7,Dornakal,Mahabubabad,Stays reserved,High,101,Reserved today,yes
+ST,8,Asifabad,Kumram Bheem Asifabad,Stays reserved,High,5,Reserved today; agency area,yes
+ST,9,Boath,Adilabad,Stays reserved,High,8,Reserved today,yes
+ST,10,Devarakonda,Nalgonda,Stays reserved,High,86,Reserved today; Lambada belt,yes
+ST,11,Khanapur,Nirmal,Stays reserved,Medium,6,Reserved today; part of its tribal area (Utnoor) lies in Adilabad district,yes
+ST,12,Wyra,Khammam,Stays reserved,Medium,115,Reserved today,yes
+ST,13,Utnoor–Indravelli,Adilabad,New,Medium,6,Gond agency belt (ITDA Utnoor); today inside Khanapur,yes
+ST,14,Jainoor–Kerameri,Kumram Bheem Asifabad,New,Medium,5,Agency belt; today inside Asifabad,yes
+ST,15,Gudur–Kothaguda,Mahabubabad,New,Medium,,Koya/Lambada belt,yes
+ST,16,Nagarjuna Sagar tandas,Nalgonda,New,Low,87,Lambada tanda belt; could instead go to Suryapet or Nagarkurnool,yes
+SC,,Bhupalpally,Jayashankar Bhupalpally,Model alternative,Low,108,Projection model gives this district an SC seat; Commission method gives 0,model only
+SC,,Wanaparthy rural,Wanaparthy,Model alternative,Low,78,Projection model gives this district an SC seat; Commission method gives 0,model only

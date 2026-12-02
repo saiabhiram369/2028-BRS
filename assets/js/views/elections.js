@@ -111,6 +111,7 @@ export function renderDelimitation(view) {
   const D = DATA.delim, c = DATA.constituencies, P = DATA.polling, S = DATA.projSummary, PO = DATA.projOld;
   const elect = d3.sum(P, (p) => p.electors_total);
   const NA = nowAfter(elect);
+  const RV = reservedData();
   view.innerHTML = `<header class="page-head"><div><div class="eyebrow">Representation and boundaries</div><h1 class="h1">Delimitation</h1>
     <p class="lede">How many seats Telangana has, why that number has been frozen, and what Parliament is now being asked to change. Status as of ${fmt.date(D.as_of)}: the Lok Sabha passed the reworked bills on 1 December 2026; the Rajya Sabha vote is pending.</p></div></header>
   <div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">
@@ -138,11 +139,29 @@ export function renderDelimitation(view) {
       <div class="seg no-print" id="na-sort"><button type="button" data-s="gain" aria-pressed="true">By gain</button><button type="button" data-s="after" aria-pressed="false">By size</button><button type="button" data-s="pct" aria-pressed="false">By % growth</button></div></div>
     <div class="chart" id="na-dumb"></div>
     <details class="evidence" open><summary>${icon('chevron-right')}Every district: today's constituencies and projected seats</summary>
-      <div class="tw" style="max-height:560px;margin-top:10px"><table class="t"><thead><tr><th>District</th><th>Today's constituencies</th><th class="n">Today</th><th class="n">After</th><th class="n">Change</th><th class="n">People per seat<br>today → after</th><th class="n">SC seats<br>today → likely</th><th class="n">ST seats<br>today → likely</th></tr></thead><tbody>${NA.rows.map((r) => `<tr><td><b>${esc(r.district)}</b><br><small style="color:var(--muted)">${esc(r.old_district)} (old)</small></td><td style="min-width:260px;font-size:12.5px">${r.acs.map((a) => `<a href="#/constituency/${a.ac}" title="${a.partly ? esc(`${Math.round(a.overlap_pct)}% of its area here; also ${a.second_district}`) : ''}">${esc(a.name)}${a.reservation !== 'GEN' ? ` <small>(${a.reservation})</small>` : ''}${a.partly ? '*' : ''}</a>`).join(', ') || '—'}</td><td class="n">${r.now}</td><td class="n"><b>${r.after}</b></td><td class="n">${r.gain > 0 ? '+' + r.gain : r.gain}${r.now ? ` <small style="color:var(--muted)">(${r.gain >= 0 ? '+' : ''}${Math.round((r.gain / r.now) * 100)}%)</small>` : ''}</td><td class="n">${r.now ? fmt.lakh(r.ppsNow).replace(' lakh', '') : '—'} → ${fmt.lakh(r.ppsAfter)}</td><td class="n">${r.scNow} → ${r.scAfter}</td><td class="n">${r.stNow} → ${r.stAfter}</td></tr>`).join('')}</tbody>
+      <div class="tw" style="max-height:560px;margin-top:10px"><table class="t"><thead><tr><th>District</th><th>Today's constituencies</th><th class="n">Today</th><th class="n">After</th><th class="n">Change</th><th class="n">People per seat<br>today → after</th><th class="n">SC seats<br>today → projected</th><th class="n">ST seats<br>today → likely</th></tr></thead><tbody>${NA.rows.map((r) => `<tr><td><b>${esc(r.district)}</b><br><small style="color:var(--muted)">${esc(r.old_district)} (old)</small></td><td style="min-width:260px;font-size:12.5px">${r.acs.map((a) => `<a href="#/constituency/${a.ac}" title="${a.partly ? esc(`${Math.round(a.overlap_pct)}% of its area here; also ${a.second_district}`) : ''}">${esc(a.name)}${a.reservation !== 'GEN' ? ` <small>(${a.reservation})</small>` : ''}${a.partly ? '*' : ''}</a>`).join(', ') || '—'}</td><td class="n">${r.now}</td><td class="n"><b>${r.after}</b></td><td class="n">${r.gain > 0 ? '+' + r.gain : r.gain}${r.now ? ` <small style="color:var(--muted)">(${r.gain >= 0 ? '+' : ''}${Math.round((r.gain / r.now) * 100)}%)</small>` : ''}</td><td class="n">${r.now ? fmt.lakh(r.ppsNow).replace(' lakh', '') : '—'} → ${fmt.lakh(r.ppsAfter)}</td><td class="n">${r.scNow} → ${r.scAfter}${r.scModel !== r.scAfter ? ` <small style="color:var(--muted)">(model ${r.scModel})</small>` : ''}</td><td class="n">${r.stNow} → ${r.stAfter}</td></tr>`).join('')}</tbody>
         <tfoot><tr><td><b>Telangana</b></td><td></td><td class="n"><b>119</b></td><td class="n"><b>${S.total_seats}</b></td><td class="n"><b>+${S.total_seats - 119}</b></td><td class="n">${fmt.lakh(S.population_2011 / 119).replace(' lakh', '')} → ${fmt.lakh(S.population_2011 / S.total_seats)}</td><td class="n">${NA.scNow} → ${S.sc_seats}</td><td class="n">${NA.stNow} → ${S.st_seats}</td></tr></tfoot></table></div>
       <p class="note">* Constituency crosses a district line (hover for detail). Today's constituencies are placed in the district that holds most of their area (2008 boundaries over the 2016 district map), so "today" counts are approximate: ${NA.partly} of 119 constituencies straddle districts. People per seat uses the 2011 census. Clicking a constituency opens its dossier.</p>
       <div class="more no-print"><button class="iconbtn" id="na-dl">${icon('download')} Download today vs after (CSV)</button></div>
     </details>
+  </section>
+  <section class="card" style="margin-top:16px" id="reserved"><div class="card-head"><div><h2>Reserved seats after delimitation (projected)</h2><p class="sub">Will reservations change? <b>Yes.</b> Every constituency is redrawn, then SC and ST seats are chosen afresh; no seat keeps its status automatically. Below: the most likely reserved areas, named after their core town or area.</p></div>${evBadge('Statistical simulation')}</div>
+    <div class="kpis" style="margin-bottom:14px">
+      <div class="kpi"><div><b class="num">${RV.scNow} → 28</b><span>SC seats (2011 census: ${S.sc_share}%)</span></div></div>
+      <div class="kpi"><div><b class="num">${RV.stNow} → 16</b><span>ST seats (2011 census: ${S.st_share}%)</span></div></div>
+      <div class="kpi"><div><b class="num">${RV.newSC + RV.newST}</b><span>New reserved areas (${RV.newSC} SC, ${RV.newST} ST)</span></div></div>
+      <div class="kpi"><div><b class="num">${RV.general.length}</b><span>Today's SC seats likely to become general</span></div></div>
+    </div>
+    <div class="callout" style="margin-bottom:14px">${icon('scale')}<div><b>How the Commission chooses.</b> SC: seats are shared among districts in proportion to each district's SC population, then reserved in the constituencies with the highest SC share inside each district. ST: seats go to the constituencies with the highest ST share statewide. Boundaries are drawn first, so final names exist only in the Commission's order. This is the Election Commission's delimitation procedure applied to 2011 census figures; names inside districts are estimates.</div></div>
+    <div class="card-head" style="margin:0 0 8px"><div class="seg no-print" id="rv-tab"><button type="button" data-t="SC" aria-pressed="true">SC seats (28)</button><button type="button" data-t="ST" aria-pressed="false">ST seats (16)</button><button type="button" data-t="GEN" aria-pressed="false">Becoming general (${RV.general.length})</button></div>
+      <div class="seg no-print" id="rv-conf"><button type="button" data-c="all" aria-pressed="true">All</button><button type="button" data-c="High" aria-pressed="false">High</button><button type="button" data-c="Medium" aria-pressed="false">Medium</button><button type="button" data-c="Low" aria-pressed="false">Low / toss-up</button></div></div>
+    <div class="tw" id="rv-table"></div>
+    <p class="note" id="rv-note"></p>
+    <details class="evidence"><summary>${icon('chevron-right')}District SC quotas: Commission method vs projection model</summary>
+      <div class="tw" style="margin-top:10px;max-height:460px"><table class="t"><thead><tr><th>District</th><th class="n">SC population (2011)</th><th class="n">Exact quota</th><th class="n">Commission method</th><th class="n">Projection model</th></tr></thead><tbody>${DATA.scQuota.map((q) => `<tr${q.sc_seats_commission_method !== q.sc_seats_model ? ' style="background:var(--gold-soft)"' : ''}><td>${esc(q.district)}</td><td class="n">${fmt.int(q.sc_population)}</td><td class="n">${q.sc_quota_exact.toFixed(2)}${Math.abs(q.sc_quota_exact - Math.floor(q.sc_quota_exact) - 0.528) < 0.06 ? ' <small style="color:var(--gold)">knife-edge</small>' : ''}</td><td class="n"><b>${q.sc_seats_commission_method}</b></td><td class="n">${q.sc_seats_model}</td></tr>`).join('')}</tbody></table></div>
+      <p class="note">Exact quota = district SC population ÷ (state SC population ÷ 28). Seats go to whole quotas first, then to the largest remainders (cut-off about 0.53 here), so districts near the cut-off can swing on small changes. Highlighted rows: the projection model differs. ST seats have no district quota; their district counts follow the model's concentration estimate.</p>
+    </details>
+    <div class="more no-print"><button class="iconbtn" id="rv-dl">${icon('download')} Download reserved-seat projection (CSV)</button></div>
   </section>
   <section class="card" style="margin-top:16px" id="projection"><div class="card-head"><div><h2>Projection model: where 179 Assembly and 26 Lok Sabha seats could fall</h2><p class="sub">Unofficial. Seats split across today's 33 districts by 2011 population; reserved seats by SC/ST population share. The Delimitation Commission will decide the real map.</p></div>${evBadge('Statistical simulation')}</div>
     <p class="note no-print" style="margin:0 0 8px">${icon('map-pin')} Tap a number to see where those seats are projected to fall.</p>
@@ -153,7 +172,7 @@ export function renderDelimitation(view) {
       <button type="button" class="kpi" role="tab" data-proj="women" aria-selected="false"><div><b class="num">${S.women_seats}</b><span>Seats for women (one-third, by rotation)</span></div></button>
       <button type="button" class="kpi" role="tab" data-proj="ls" aria-selected="false"><div><b class="num">${S.ls_seats}</b><span>Lok Sabha: ${S.ls_sc} SC, ${S.ls_st} ST, ${S.ls_women} women</span></div></button></div>
     <div class="map-side proj-explorer" id="proj-explorer" style="margin-bottom:16px">
-      <div class="map-wrap"><div class="seg no-print" id="proj-sv" role="group" aria-label="Seats shown" style="margin-bottom:8px"><button type="button" data-v="now" aria-pressed="false">Today (119)</button><button type="button" data-v="after" aria-pressed="true">After (${S.total_seats})</button><button type="button" data-v="change" aria-pressed="false">Change</button></div><div class="map-stage"><div class="chart" id="proj-map"></div><div class="map-legend" id="proj-legend"></div></div>
+      <div class="map-wrap"><div class="seg no-print" id="proj-sv" role="group" aria-label="Seats shown" style="margin-bottom:8px"><button type="button" data-v="now" aria-pressed="false">Today (119)</button><button type="button" data-v="after" aria-pressed="true">After (${S.total_seats})</button><button type="button" data-v="change" aria-pressed="false">Change</button></div><div class="seg no-print" id="proj-scm" role="group" aria-label="SC method" style="margin-bottom:8px;display:none"><button type="button" data-m="ec" aria-pressed="true">Commission method</button><button type="button" data-m="model" aria-pressed="false">Projection model</button></div><div class="map-stage"><div class="chart" id="proj-map"></div><div class="map-legend" id="proj-legend"></div></div>
         <p class="note">District boundaries: unofficial ISB map (MIT licence); Hanumakonda and Warangal shown together, as in the model.</p></div>
       <aside id="proj-side" style="min-width:0"></aside>
     </div>
@@ -179,6 +198,8 @@ export function renderDelimitation(view) {
   hbarsGain(view.querySelector('#proj-old'), PO);
   dumbbell(view.querySelector('#na-dumb'), NA.rows, view.querySelector('#na-sort'));
   view.querySelector('#na-dl').onclick = () => downloadCSV('telangana_assembly_today_vs_after_by_district.csv', NA.rows.map((r) => ({ district: r.district, old_district: r.old_district, seats_today: r.now, seats_after_projected: r.after, change: r.gain, people_per_seat_today: Math.round(r.ppsNow || 0), people_per_seat_after: Math.round(r.ppsAfter), sc_today: r.scNow, sc_likely: r.scAfter, st_today: r.stNow, st_likely: r.stAfter, constituencies_today: r.acs.map((a) => a.name + (a.partly ? '*' : '')).join('; ') })));
+  reservedTable(view, RV);
+  view.querySelector('#rv-dl').onclick = () => downloadCSV('telangana_projected_reserved_seats.csv', DATA.resv);
   projExplorer(view);
   view.querySelector('#proj-dl').onclick = () => downloadCSV('telangana_delimitation_projection_districts.csv', DATA.projDistricts);
 }
@@ -210,7 +231,7 @@ function nowAfter(elect) {
     const now = acs.length;
     return { district: p.district, old_district: p.old_district, acs, now, after: p.projected_seats, gain: p.projected_seats - now, pct: now ? (p.projected_seats - now) / now : 0,
       ppsNow: now ? p.population_2011 / now : null, ppsAfter: p.population_2011 / p.projected_seats, pop: p.population_2011,
-      scNow: acs.filter((a) => a.reservation === 'SC').length, scAfter: p.likely_sc, stNow: acs.filter((a) => a.reservation === 'ST').length, stAfter: p.likely_st };
+      scNow: acs.filter((a) => a.reservation === 'SC').length, scAfter: DATA.scQuota.find((q) => q.district === p.district).sc_seats_commission_method, scModel: p.likely_sc, stNow: acs.filter((a) => a.reservation === 'ST').length, stAfter: p.likely_st };
   }).sort((a, b) => b.gain - a.gain || b.after - a.after);
   const scNow = c.filter((x) => x.reservation === 'SC').length, stNow = c.filter((x) => x.reservation === 'ST').length;
   const genNow = 119 - scNow - stNow, genAfter = S.total_seats - S.sc_seats - S.st_seats;
@@ -269,6 +290,44 @@ function dumbbell(el, rows0, seg) {
   draw(); let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => el.isConnected && draw(), 150); });
 }
 
+// ---------- projected reserved seats (Commission method for SC, concentration for ST) ----------
+function reservedData() {
+  const c = DATA.constituencies, R = DATA.resv;
+  const one = R.filter((r) => r.status === 'One of two stays');
+  const general = one.map((r) => {
+    const acs = String(r.today_ac).split(';').map(Number);
+    const out = r.proposed_seat.includes(' or ') ? acs : c.filter((x) => x.district_old && x.reservation === 'SC' && /would become general/.test(r.basis) && r.basis.includes(`(${x.ac})`)).map((x) => +x.ac);
+    return { district: r.district, acs: out, either: r.proposed_seat.includes(' or ') };
+  });
+  return { scNow: c.filter((x) => x.reservation === 'SC').length, stNow: c.filter((x) => x.reservation === 'ST').length,
+    newSC: R.filter((r) => r.category === 'SC' && r.status === 'New').length, newST: R.filter((r) => r.category === 'ST' && r.status === 'New').length, general };
+}
+const RV_COL = { 'Stays reserved': 'var(--ok, #4CAF7A)', 'One of two stays': '#E0A458', New: 'var(--gold)', 'Model alternative': 'var(--muted)' };
+const CONF_COL = { High: '#4CAF7A', Medium: '#D4B36A', Low: '#94A3B8', 'Toss-up': '#E0A458' };
+function reservedTable(view, RV) {
+  let tab = 'SC', conf = 'all';
+  const el = view.querySelector('#rv-table'), note = view.querySelector('#rv-note');
+  const byAc = new Map(DATA.constituencies.map((x) => [+x.ac, x])), res = new Map(DATA.results.filter((r) => r.year === 2023).map((r) => [+r.ac, r]));
+  const acLinks = (s) => String(s ?? '').split(';').filter(Boolean).map((n) => byAc.get(+n)).filter(Boolean).map((x) => `<a href="#/constituency/${x.ac}">${esc(x.name)}${x.reservation !== 'GEN' ? ` <small>(${x.reservation})</small>` : ''}</a>`).join(', ');
+  const pill = (t, col) => `<span class="pill" style="border-color:${col};color:${col}">${esc(t)}</span>`;
+  function draw() {
+    if (tab === 'GEN') {
+      const rows = RV.general.flatMap((g) => g.acs.map((n) => ({ g, x: byAc.get(n), r: res.get(n) })));
+      el.innerHTML = `<table class="t"><thead><tr><th>Today's SC seat</th><th>District</th><th>Outlook</th><th>2023 winner</th><th class="n">Margin</th></tr></thead><tbody>${rows.map(({ g, x, r }) => `<tr><td><a href="#/constituency/${x.ac}"><b>${esc(x.name)}</b></a></td><td>${esc(g.district)}</td><td>${g.either ? pill('One of these two becomes general', '#E0A458') : pill('Likely becomes general', '#E08A6A')}</td><td>${r ? `${esc(r.winner)} <small style="color:var(--muted)">(${esc(r.winner_party)})</small>` : '—'}</td><td class="n">${r ? r.margin_pct.toFixed(1) + '%' : ''}</td></tr>`).join('')}</tbody></table>`;
+      note.innerHTML = 'Under the Commission method these four districts drop from two SC seats to one, so one of today\'s two SC seats in each becomes general (open to all candidates). The projection model keeps both. Sitting SC MLAs there would need another reserved seat or would contest as general candidates.';
+      return;
+    }
+    const rows = DATA.resv.filter((r) => r.category === tab && (conf === 'all' || (conf === 'Low' ? /Low|Toss/.test(r.confidence) : r.confidence === conf)));
+    el.innerHTML = `<table class="t"><thead><tr><th class="n">#</th><th>Proposed ${tab} seat (core area)</th><th>District</th><th>Status</th><th>Confidence</th><th>Today's constituency</th><th>Why</th></tr></thead><tbody>${rows.map((r) => `<tr${r.status === 'Model alternative' ? ' style="opacity:.75"' : ''}><td class="n">${r.no ?? '—'}</td><td><b>${esc(r.proposed_seat)}</b></td><td>${esc(r.district)}</td><td>${pill(r.status, RV_COL[r.status])}</td><td>${pill(r.confidence, CONF_COL[r.confidence])}</td><td style="font-size:12.5px">${acLinks(r.today_ac) || '—'}</td><td style="font-size:12.5px;color:var(--muted);min-width:220px">${esc(r.basis)}</td></tr>`).join('')}</tbody></table>`;
+    note.innerHTML = tab === 'SC'
+      ? '<b>High</b>: reserved today and still the highest-share area. <b>Medium</b>: strong evidence (SC-reserved before 2008, or the district quota leaves one of two). <b>Low / toss-up</b>: the district is due the seat but the exact area needs mandal-level census data. Greyed rows are the projection model\'s alternatives (it gives SC seats to Jayashankar Bhupalpally and Wanaparthy instead of six Commission-method districts).'
+      : 'ST seats follow the highest ST share statewide, so they stay in the agency (Gond, Koya) and Lambada belts. The 16th seat is the least certain: it could go to Lambada areas of Suryapet or Nagarkurnool, or the Amrabad Chenchu belt, instead.';
+  }
+  view.querySelectorAll('#rv-tab button').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.t; view.querySelectorAll('#rv-tab button').forEach((x) => x.setAttribute('aria-pressed', x === b)); view.querySelector('#rv-conf').style.visibility = tab === 'GEN' ? 'hidden' : ''; draw(); }));
+  view.querySelectorAll('#rv-conf button').forEach((b) => b.addEventListener('click', () => { conf = b.dataset.c; view.querySelectorAll('#rv-conf button').forEach((x) => x.setAttribute('aria-pressed', x === b)); draw(); }));
+  draw();
+}
+
 // ---------- clickable projection explorer: where the projected seats fall ----------
 const PROJ_COL = { seats: ['#1E3550', '#D4B36A'], sc: ['#22324A', '#7AA2D6'], st: ['#21352C', '#4CAF7A'], women: ['#33263A', '#E08AB8'] };
 function projExplorer(view) {
@@ -277,12 +336,16 @@ function projExplorer(view) {
   const names = [...new Set(geoms.map((g) => g.properties.district))];
   const shapes = names.map((n) => ({ type: 'Feature', properties: { district: n }, geometry: topojson.merge(topo, geoms.filter((g) => g.properties.district === n)) }));
   const lsSegs = DATA.projLS.map((s) => ({ ...s, parts: s.composition.split(',').map((p) => { const m = p.trim().match(/^(.+?)\s+(\d+)$/); return { district: m[1], n: +m[2] }; }) }));
-  let mode = 'seats', lsSel = 1, sv = 'after', picked = null;
+  let mode = 'seats', lsSel = 1, sv = 'after', picked = null, scm = 'ec';
+  const ecSC = new Map(DATA.scQuota.map((q) => [q.district, q.sc_seats_commission_method]));
+  const scOf = (r) => (scm === 'ec' ? ecSC.get(r.district) : r.likely_sc);
+  const namesOf = (d, cat) => DATA.resv.filter((x) => x.district === d && x.category === cat && x.status !== 'Model alternative').map((x) => x.proposed_seat);
+  const scmSeg = view.querySelector('#proj-scm');
   const acsOf = (d) => DATA.acDist.filter((a) => a.district === d), nowOf = (d) => acsOf(d).length;
   const svSeg = view.querySelector('#proj-sv');
   const el = view.querySelector('#proj-map'), side = view.querySelector('#proj-side'), legend = view.querySelector('#proj-legend');
 
-  function value(r) { return mode === 'seats' ? (sv === 'now' ? nowOf(r.district) : sv === 'change' ? r.projected_seats - nowOf(r.district) : r.projected_seats) : mode === 'sc' ? r.likely_sc : mode === 'st' ? r.likely_st : r.projected_seats / 3; }
+  function value(r) { return mode === 'seats' ? (sv === 'now' ? nowOf(r.district) : sv === 'change' ? r.projected_seats - nowOf(r.district) : r.projected_seats) : mode === 'sc' ? scOf(r) : mode === 'st' ? r.likely_st : r.projected_seats / 3; }
   function draw() {
     el.innerHTML = '';
     const W = Math.max(280, el.clientWidth), H = Math.round(Math.min(620, W * 0.95));
@@ -304,7 +367,8 @@ function projExplorer(view) {
       fill = (d) => { const v = value(by.get(d)); return mode !== 'seats' && mode !== 'women' && v === 0 ? 'color-mix(in srgb, var(--oth) 22%, var(--panel))' : d3.interpolateRgb(a, b)(0.18 + 0.82 * s(v)); };
       labelOf = (d) => { const v = value(by.get(d)); return mode === 'women' ? '~' + Math.round(v) : mode === 'seats' && sv === 'change' ? (v > 0 ? '+' + v : '0') : v || ''; };
       tipOf = (d) => { const r = by.get(d), n = nowOf(d); const base = [['Seats today (approx.)', n], ['Projected seats', r.projected_seats], ['Change', (r.projected_seats - n > 0 ? '+' : '') + (r.projected_seats - n)], ['Exact quota', r.exact_quota], ['Old district', r.old_district]];
-        if (mode === 'sc') base.unshift(['Likely SC seats', r.likely_sc], ['SC population', r.sc_pct + '%']);
+        if (mode === 'sc') base.unshift([scm === 'ec' ? 'SC seats (Commission method)' : 'SC seats (model)', scOf(r)], ['SC population', r.sc_pct + '%'], ['Proposed', scm === 'ec' ? namesOf(d, 'SC').join('; ') || '—' : '—']);
+        if (mode === 'st') base.unshift(['Proposed', namesOf(d, 'ST').join('; ') || '—']);
         if (mode === 'st') base.unshift(['Likely ST seats', r.likely_st], ['ST population', r.st_pct + '%']);
         if (mode === 'women') base.unshift(['Illustrative one-third', '~' + (r.projected_seats / 3).toFixed(1)]);
         return tipRows(d, base) + (r.notes && mode !== 'seats' && mode !== 'women' ? `<div class="r" style="display:block;margin-top:4px;max-width:260px">${esc(r.notes)}</div>` : ''); };
@@ -334,12 +398,12 @@ function projExplorer(view) {
   function sideDistricts() {
     const cfg = {
       seats: { h: sv === 'now' ? '119 Assembly seats today, by district' : sv === 'change' ? `Where the ${DATA.projSummary.total_seats - 119} new seats go` : `${DATA.projSummary.total_seats} Assembly seats by district`, p: 'Each district gets seats in proportion to its 2011 population (largest-remainder rounding). Today\'s counts place each current constituency in the district holding most of its area. Tap a district for its constituencies.', k: (r) => (sv === 'now' ? nowOf(r.district) : sv === 'change' ? r.projected_seats - nowOf(r.district) : r.projected_seats), f: () => true },
-      sc: { h: `Where the ${DATA.projSummary.sc_seats} SC seats are likely`, p: 'State total follows the SC population share (15.47%). Placement is judgement: the Delimitation Commission reserves the seats with the highest SC share, spread across the state.', k: (r) => r.likely_sc, f: (r) => r.likely_sc > 0 },
+      sc: { h: `Where the ${DATA.projSummary.sc_seats} SC seats are likely`, p: scm === 'ec' ? 'Commission method: districts get SC seats in proportion to their SC population, then the highest-SC-share areas are reserved. Names are projected core areas.' : "Projection model: a judgement-based placement that keeps more of today's SC seats.", k: (r) => scOf(r), f: (r) => scOf(r) > 0 },
       st: { h: `Where the ${DATA.projSummary.st_seats} ST seats are likely`, p: 'State total follows the ST population share (9.07%). Agency and Lambada belts carry most ST seats; placement is judgement.', k: (r) => r.likely_st, f: (r) => r.likely_st > 0 },
       women: { h: `${DATA.projSummary.women_seats} seats for women`, p: "One-third of seats, including about one-third of SC and ST seats, are allotted by rotation, so which constituencies cannot be known yet. The map shows each district's one-third share only as an illustration.", k: (r) => '~' + Math.round(r.projected_seats / 3), f: () => true },
     }[mode];
     const items = rows.filter(cfg.f).sort((a, b) => (mode === 'women' ? b.projected_seats - a.projected_seats : cfg.k(b) - cfg.k(a) || b.projected_seats - a.projected_seats))
-      .map((r) => `<a href="#/delimitation" data-d="${esc(r.district)}" onclick="return false"><time>${mode === 'seats' && sv === 'change' ? (cfg.k(r) > 0 ? '+' : '') + cfg.k(r) : cfg.k(r)}</time><span><b>${esc(r.district)}</b>${mode === 'seats' ? `<small style="color:var(--muted)"> · today ${nowOf(r.district)} → after ${r.projected_seats}</small>` : mode === 'sc' || mode === 'st' ? `<br><small style="color:var(--muted)">${esc(r.notes)}</small>` : `<small style="color:var(--muted)"> · ${esc(r.old_district)}</small>`}</span></a>`).join('');
+      .map((r) => `<a href="#/delimitation" data-d="${esc(r.district)}" onclick="return false"><time>${mode === 'seats' && sv === 'change' ? (cfg.k(r) > 0 ? '+' : '') + cfg.k(r) : cfg.k(r)}</time><span><b>${esc(r.district)}</b>${mode === 'seats' ? `<small style="color:var(--muted)"> · today ${nowOf(r.district)} → after ${r.projected_seats}</small>` : (mode === 'sc' && scm === 'ec') || mode === 'st' ? `<br><small style="color:var(--gold)">${esc(namesOf(r.district, mode.toUpperCase()).join(' · '))}</small>` : mode === 'sc' ? `<br><small style="color:var(--muted)">${esc(r.notes)}</small>` : `<small style="color:var(--muted)"> · ${esc(r.old_district)}</small>`}</span></a>`).join('');
     side.innerHTML = `<h3 style="font-family:var(--serif);font-weight:500;margin:0 0 6px">${cfg.h}</h3><p class="note" style="margin:0 0 10px">${cfg.p}</p>${list(items)}${mode === 'women' ? '<p class="note">' + evBadge('Statistical simulation') + ' Illustrative only.</p>' : ''}`;
     side.querySelectorAll('[data-d]').forEach((a) => a.addEventListener('click', () => pick(a.dataset.d)));
   }
@@ -354,7 +418,7 @@ function projExplorer(view) {
         <div class="kpi" style="padding:10px"><div><b class="num" style="font-size:24px;color:var(--gold)">${r.projected_seats}</b><span>After</span></div></div>
         <div class="kpi" style="padding:10px"><div><b class="num" style="font-size:24px">${g > 0 ? '+' : ''}${g}</b><span>${n ? Math.round((g / n) * 100) + '%' : 'Change'}</span></div></div></div>
       <dl class="kv"><dt>Exact quota</dt><dd>${r.exact_quota} seats (2011 population ÷ state average)</dd><dt>People per seat</dt><dd>${n ? fmt.lakh(r.population_2011 / n) : '—'} today → ${fmt.lakh(r.population_2011 / r.projected_seats)} after</dd>
-        <dt>SC seats</dt><dd>${res('SC')} today → ${r.likely_sc} likely (SC ${r.sc_pct}% of population)</dd><dt>ST seats</dt><dd>${res('ST')} today → ${r.likely_st} likely (ST ${r.st_pct}% of population)</dd>
+        <dt>SC seats</dt><dd>${res('SC')} today → ${ecSC.get(d)} (Commission method) / ${r.likely_sc} (model); SC ${r.sc_pct}% of population${namesOf(d, 'SC').length ? `<br><small style="color:var(--gold)">Proposed: ${esc(namesOf(d, 'SC').join(' · '))}</small>` : ''}</dd><dt>ST seats</dt><dd>${res('ST')} today → ${r.likely_st} likely; ST ${r.st_pct}% of population${namesOf(d, 'ST').length ? `<br><small style="color:var(--gold)">Proposed: ${esc(namesOf(d, 'ST').join(' · '))}</small>` : ''}</dd>
         <dt>Women (illustrative)</dt><dd>~${Math.round(r.projected_seats / 3)} of ${r.projected_seats}, by rotation</dd></dl>
       <h4 style="margin:12px 0 6px">Today's constituencies here</h4>
       <div class="dev-list" style="max-height:260px;overflow:auto">${acs.map((a) => `<a href="#/constituency/${a.ac}"><time>${a.ac}</time><span><b>${esc(a.name)}</b>${a.reservation !== 'GEN' ? ` <small>(${a.reservation})</small>` : ''}${a.overlap_pct < 90 ? `<br><small style="color:var(--muted)">${Math.round(a.overlap_pct)}% of its area here; rest mainly in ${esc(a.second_district)}</small>` : ''}</span></a>`).join('') || '<p class="note">None mainly inside this district today.</p>'}</div>
@@ -368,11 +432,12 @@ function projExplorer(view) {
     const cur = side.querySelector(`[data-ls="${lsSel}"]`); if (cur) cur.scrollIntoView({ block: 'nearest' });
   }
   function set(m) {
-    mode = m; picked = null; svSeg.style.display = m === 'seats' ? '' : 'none';
+    mode = m; picked = null; svSeg.style.display = m === 'seats' ? '' : 'none'; scmSeg.style.display = m === 'sc' ? '' : 'none';
     view.querySelectorAll('.proj-kpis [data-proj]').forEach((b) => b.setAttribute('aria-selected', b.dataset.proj === m));
     draw(); m === 'ls' ? sideLS() : sideDistricts();
   }
   view.querySelectorAll('.proj-kpis [data-proj]').forEach((b) => b.addEventListener('click', () => set(b.dataset.proj)));
+  scmSeg.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { scm = b.dataset.m; scmSeg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); draw(); picked ? pick(picked) : sideDistricts(); }));
   svSeg.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { sv = b.dataset.v; svSeg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); draw(); picked ? pick(picked) : sideDistricts(); }));
   let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => el.isConnected && draw(), 150); });
   set('seats');

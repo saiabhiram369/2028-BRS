@@ -288,3 +288,4 @@ select.sel,input.sel{height:34px;border:1px solid var(--border);background:var(-
 @media (max-width:520px){.tiles{grid-template-columns:1fr}.search{width:100%}.topbar .hide-sm{display:none}}
 .na-t td:first-child{min-width:190px}
 .na-t tbody tr:nth-child(1) td,.na-t tbody tr:nth-child(2) td{font-size:14.5px}
+#rv-table .pill{white-space:nowrap}

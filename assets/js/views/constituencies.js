@@ -71,7 +71,7 @@ export function renderDossier(view, ac) {
   const ls = DATA.ls24.find((r) => r.pc.replace(/\s|\(.*\)/g, '').toLowerCase() === c.pc_name.replace(/\s|\(.*\)/g, '').toLowerCase().replace('mahabubnagar', 'mahbubnagar'));
   view.innerHTML = `<header class="page-head dossier-head"><div><a class="link no-print" href="#/constituencies">${icon('chevron-left')} All constituencies</a>
       <div class="eyebrow" style="margin-top:10px">Constituency research dossier · No. ${ac}</div><h1 class="h1">${esc(c.name)} <span style="color:var(--muted);font-size:.55em">${c.reservation === 'GEN' ? 'General' : c.reservation}</span></h1>
-      <div class="facts"><span>District (pre-2016): <b>${esc(c.district_old)}</b></span><span>Parliamentary constituency: <b>${esc(c.pc_name)}</b></span><span>Region: <b>${esc(c.region)}</b></span><span>Last verified: <b>${fmt.date(CUTOFF)}</b></span></div></div>
+      <div class="facts"><span>District (pre-2016): <b>${esc(c.district_old)}</b></span><span>Parliamentary constituency: <b>${esc(c.pc_name)}</b></span><span>Region: <b>${esc(c.region)}</b></span><span>Last verified: <b>${fmt.date(CUTOFF)}</b></span><span>After delimitation (projected): <a class="link" href="#/delimitation" title="See Reserved seats after delimitation"><b>${esc(resvOutlook(c))}</b></a></span></div></div>
     <div class="tools no-print" style="display:flex;gap:8px"><button class="iconbtn" id="prev" aria-label="Previous constituency">${icon('chevron-left')}</button><button class="iconbtn" id="next" aria-label="Next constituency">${icon('chevron-right')}</button><button class="iconbtn" id="dl">${icon('download')} CSV</button><button class="iconbtn gold" id="pr">${icon('printer')} Export dossier</button></div></header>
   <section class="grid g3">
     <div class="card"><div class="sub" style="margin:0">Officially recorded MLA</div><div class="big" style="margin:6px 0">${esc(m.name)}</div><div>${partyTag(m.recorded)}</div><p class="note">${esc(m.note)}${ch && ch.type !== 'By-election' ? `. ${esc(ch.change)}` : ''}</p>${by ? `<p class="note">${esc(by.vacancy)}; by-election ${fmt.date(by.date)} ${srcLink(by.source_id, true)}</p>` : ''}</div>
@@ -106,4 +106,15 @@ export function renderDossier(view, ac) {
   view.querySelector('#dl').onclick = () => downloadCSV(`ac_${ac}_${c.name.replace(/\W+/g, '_')}_candidates.csv`, DATA.candidates.filter((x) => x.ac === ac));
   view.querySelector('#prev').onclick = () => (location.hash = '#/constituency/' + (ac === 1 ? 119 : ac - 1));
   view.querySelector('#next').onclick = () => (location.hash = '#/constituency/' + (ac === 119 ? 1 : ac + 1));
+}
+
+// Projected reservation outlook for one of today's constituencies (see data/delimitation_reserved_projection.csv).
+function resvOutlook(c) {
+  const rows = (DATA.resv || []).filter((r) => r.status !== 'Model alternative' && String(r.today_ac ?? '').split(';').map(Number).includes(+c.ac));
+  const stay = rows.find((r) => r.status === 'Stays reserved'); if (stay) return `stays ${stay.category} (${stay.confidence.toLowerCase()} confidence)`;
+  const one = rows.find((r) => r.status === 'One of two stays');
+  if (one) return one.proposed_seat.includes(' or ') ? 'SC or general: toss-up' : `likely stays ${one.category}`;
+  if ((DATA.resv || []).some((r) => r.status === 'One of two stays' && new RegExp(`\\(${c.ac}\\) would become general`).test(r.basis))) return 'likely becomes general';
+  const nw = rows.find((r) => r.status === 'New'); if (nw) return `area may anchor a new ${nw.category} seat (${nw.confidence.toLowerCase()} confidence)`;
+  return c.reservation === 'GEN' ? 'likely stays general' : `reservation to be re-decided`;
 }
